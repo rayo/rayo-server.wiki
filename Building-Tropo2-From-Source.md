@@ -12,11 +12,11 @@ Tropo 2's repository is made up of several projects:
 
 ## Building the sources
 
-First, clone Tropo2 from Github:
+First, clone Rayo-Server from Github:
 
-* git clone git@github.com:tropo/tropo2.git
+* git clone git@github.com:rayo/rayo-server.git
 
-Then build Tropo2:
+Then build Rayo-Server:
 
 * mvn package
 
