@@ -1,4 +1,4 @@
-Rayo's record command lets you record media and returns URIs to the media files that have been recorded as is specified in the [[Rayo Specification]]. By default, the Tropo Server will record the different files in the filesystem and will return an URI to these files. So for example after having recorded a file you would get presence message with the following content:
+Rayo's record command lets you record media and returns URIs to the media files that have been recorded as is specified in the [[Rayo Specification]]. By default, the Rayo Server will record the different files in the filesystem and will return an URI to these files. So for example after having recorded a file you would get presence message with the following content:
 
 ```xml
   <complete xmlns='urn:xmpp:rayo:ext:1'>
@@ -6,11 +6,11 @@ Rayo's record command lets you record media and returns URIs to the media files 
   </complete>
 ```
 
-Filesystem is nice but chances are you are interested in more advanced storage mechanisms like posting the files to some Web Service, uploading the files to a remote storage like Amazon S3, etc. Fortunately, the Tropo Server lets you plug your own storage implementations very easily and without requiring to modify any code or configuration file. To do this, Tropo takes adanvage of [Java's SPI infrastructure](http://en.wikipedia.org/wiki/Service_provider_interface). 
+Filesystem is nice but chances are you are interested in more advanced storage mechanisms like posting the files to some Web Service, uploading the files to a remote storage like Amazon S3, etc. Fortunately, the Rayo Server lets you plug your own storage implementations very easily and without requiring to modify any code or configuration file. To do this, Rayo takes adanvage of [Java's SPI infrastructure](http://en.wikipedia.org/wiki/Service_provider_interface). 
 
 ### Creating your own Storage Service. 
 
-If you want to provide you own storage service implementation you will have to implement the [StorageService interface](https://github.com/tropo/tropo2/blob/master/tropo-core/src/main/java/com/tropo/core/recording/StorageService.java), which provides just a single method:
+If you want to provide you own storage service implementation you will have to implement the [StorageService interface](https://github.com/rayo/rayo-server/blob/master/rayo-core/src/main/java/com/rayo/core/recording/StorageService.java), which provides just a single method:
 
 ```java
    public URI store(File file, com.voxeo.moho.Participant participant) throws IOException;
@@ -56,7 +56,7 @@ Once you have your Storage Service implementation ready you need to package it i
 Basically you need to create the following text file and add it to your JAR file:
 
 ```text
-   META-INF/services/com.tropo.core.recording.StorageService
+   META-INF/services/com.rayo.core.recording.StorageService
 ```
 
 And inside that text file you add one line for each of your implementations of the StorageService interface, like for example
@@ -65,4 +65,4 @@ And inside that text file you add one line for each of your implementations of t
 com.acme.company.DropboxStorageService    # Dropbox Storage Service
 ```
 
-And that is it. Tropo's default storage service is also defined as an SPI implementation, so that should serve you as an example. Check it out [here](https://github.com/tropo/tropo2/blob/master/tropo-server/src/main/resources/META-INF/services/com.tropo.core.recording.StorageService).
+And that is it. Rayo Server's default storage service is also defined as an SPI implementation, so that should serve you as an example. Check it out [here](https://github.com/rayo/rayo-server/blob/master/rayo-server/src/main/resources/META-INF/services/com.rayo.core.recording.StorageService).

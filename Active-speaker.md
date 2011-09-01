@@ -1,4 +1,4 @@
-[Conferences](https://github.com/tropo/tropo2/wiki/Tropo-rayo-extensions) in Rayo support Active Speaker events. Rayo will send a **speaking** event each time that a participant in a conference starts speaking. Once an active participant stops speaking, Rayo will send a **finished-speaking** event. 
+[Conferences](https://github.com/rayo/rayo-server/wiki/Tropo-rayo-extensions) in Rayo support Active Speaker events. Rayo will send a **speaking** event each time that a participant in a conference starts speaking. Once an active participant stops speaking, Rayo will send a **finished-speaking** event. 
 
 All the events will be generated from the Conference's JID and are addressed to the call that controls the Rayo conversation. Here is a complete example:
 

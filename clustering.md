@@ -1,12 +1,12 @@
-Reserving this page to document Tropo's internal XMPP clustering protocol. 
+Reserving this page to document Rayo's internal XMPP clustering protocol. 
 
 The [[Rayo Specification]] specifies a simple protocol for controlling calls in the cloud. However, these calls can span many server across geographically disperse areas. The Tropo Clustering protocol further leverages XMPP to provide load balancing and fault tolerance in large scale Rayo deployments.
 
 Here's the basic design and pseudo-code that Steven and I are working from:
 ```
-tropo node
+Rayo node
   - On Event
-      - Send <presence/> ‘to’ GW domain ‘from’ <call-id>@<tropo-node-hostname>
+      - Send <presence/> ‘to’ GW domain ‘from’ <call-id>@<rayo-node-hostname>
   - On Presence
       - If ‘from’ GW and type=’error’ hangup the call
 
@@ -14,7 +14,7 @@ tropo node
 target domain == 'og.orl.rayo.net'
 
   - On <presence/>
-      - If 'from' nodepart == null (from the tropo node and not a call)
+      - If 'from' nodepart == null (from the rayo node and not a call)
           - If show=’available’
               <presence to='og.orl.rayo.net' from='tropo101.orl.voxeo.net'>
                 <node-info xmlns='urn:xmpp:rayo:cluster:1'>
@@ -22,7 +22,7 @@ target domain == 'og.orl.rayo.net'
                 </node-info>
               </presence>
               - Map node to ppids key in DHT
-              - Map REMOTE_ADDRESS to tropo node domain in DHT (used when decoding guidos)
+              - Map REMOTE_ADDRESS to rayo node domain in DHT (used when decoding guidos)
           - If show=’busy’
               - Remove node from PPID mapping
           - If show=’unavailable
@@ -37,7 +37,7 @@ target domain == 'og.orl.rayo.net'
                   - Forward stanza (see bellow)
                   - Register Call/FullJID in DHT
                 - else
-                  - Return <presence type='error'><resource-unavailable/></presence> to Tropo Node
+                  - Return <presence type='error'><resource-unavailable/></presence> to Rayo Node
 
           - If <end xmlns='urn:xmpp:rayo:1' />
               - Unregister Call
@@ -56,18 +56,18 @@ target domain == 'call.rayo.net'
       - If nodepart == null (i.e. not addressed to a call) (e.g. to=’call.rayo.net’)
           - If <dial xmlns='urn:xmpp:rayo:1' />
             - Resolve PPID based on source JID
-            - Use LB strategy to pick tropo node from DHT
+            - Use LB strategy to pick rayo node from DHT
               - If one is available
                 - Rewrite 'from' as internal gateway domain (e.g. og.orl.voxeo.net)
-                - Rewrite 'to' as <tropo-node-hostname>
+                - Rewrite 'to' as <rayo-node-hostname>
               - else
                 - Return <iq type='error'><service-unavailable/></iq>
 
       - else (it’s directed to a call)
         - Decode the call id using GUIDO
-        - Use the decoded IP to resolve tropo node domain from DHT
+        - Use the decoded IP to resolve rayo node domain from DHT
         - Rewrite 'from' as og.orl.rayo.net
-        - Rewrite 'to' as <call-id>@<tropo-node-hostname>
+        - Rewrite 'to' as <call-id>@<rayo-node-hostname>
           
   - On <presence/>
       - If 'type' == null (client comes online)
@@ -82,7 +82,7 @@ target domain == 'call.rayo.net'
         - If show=’unavailable’
              - Remove resource from DHT
       - Find active calls for client
-      - For each call, send a hangup command to the tropo node and remove the call from DHT
+      - For each call, send a hangup command to the rayo node and remove the call from DHT
       - If 'type' == 'subscribed'
         - Log? Update DNS?
 ```

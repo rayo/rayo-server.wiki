@@ -1,6 +1,6 @@
 ## Test Status
-Tropo2 provides a test status page on Hudson and can be viewed here:
-http://hudson.voxeolabs.com/hudson/job/Tropo%202/
+Rayo Server provides a test status page on Hudson and can be viewed here:
+http://hudson.voxeolabs.com/hudson/job/Rayo/
 
 ## Running Tests
 * To run all tests: mvn test

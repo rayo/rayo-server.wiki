@@ -2,7 +2,7 @@
 
 ## Build 212 / Released 2011-06-19
 
-This build includes CDR creation and delivery over a number of transports, improves statistics, and allows applications to keep Tropo out of the media path. It also includes a number of bug fixes and minor API changes.
+This build includes CDR creation and delivery over a number of transports, improves statistics, and allows applications to keep Rayo out of the media path. It also includes a number of bug fixes and minor API changes.
 
 ### API
 
@@ -22,7 +22,7 @@ This build includes CDR creation and delivery over a number of transports, impro
 
     * Added ability to alter storage location of CDRs using JMX.
 
-    * Added `media` attribute to Transfer. Possible values are `bridged` (Tropo in media path) or `direct` (Tropo used for signaling only)
+    * Added `media` attribute to Transfer. Possible values are `bridged` (Rayo in media path) or `direct` (Rayo used for signaling only)
 
 * **Changed**
 
@@ -102,4 +102,4 @@ This release improves consistency between API elements, makes it easier to work 
 
     * New CDRs: available via file storage and amqp
 
-Go [here](https://github.com/tropo/tropo2/wiki/Tropo-2-Monitoring) for detailed info about Management & Monitoring.
+Go [here](https://github.com/rayo/rayo-server/wiki/Rayo-Monitoring) for detailed info about Management & Monitoring.

@@ -11,7 +11,7 @@ For Everyone
 
 For Developers
 --------------
-* [[Building Tropo2 From Source]]
+* [[Building Rayo From Source]]
 * [[Downloading the latest automated build]]
 * [[Installation with Prism]]
 * [[Using the punchblock console]]

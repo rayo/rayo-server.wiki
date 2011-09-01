@@ -1,4 +1,4 @@
-[Tropo Load Test](https://github.com/mpermar/tropo-load-test) is a project hosted at Github that can be used to load testing a Tropo based deployment. The project does use [Apache JMeter](http://jakarta.apache.org/jmeter) which automates and provides all the load testing features and it is tightly integrated with our [Hudson box](http://hudson.voxeolabs.com) thanks to the [Apache Maven JMeter Plugin](http://wiki.apache.org/jakarta-jmeter/JMeterMavenPlugin) and [Hudson/Jenkins' Performance Plugin](http://wiki.hudson-ci.org/display/HUDSON/Performance+Plugin). 
+[Rayo Load Test](https://github.com/mpermar/tropo-load-test) is a project hosted at Github that can be used to load testing a Rayo based deployment. The project does use [Apache JMeter](http://jakarta.apache.org/jmeter) which automates and provides all the load testing features and it is tightly integrated with our [Hudson box](http://hudson.voxeolabs.com) thanks to the [Apache Maven JMeter Plugin](http://wiki.apache.org/jakarta-jmeter/JMeterMavenPlugin) and [Hudson/Jenkins' Performance Plugin](http://wiki.hudson-ci.org/display/HUDSON/Performance+Plugin). 
 
 We have made this project Open Source so you can check all the [Maven configuration](https://github.com/mpermar/tropo-load-test/blob/master/pom.xml) details and get the integration up and running very quickly. In this document, I'll go through the current setup and how it can be leveraged to create complex load testing scenarios. First of all, lets look at Hudson. 
 
@@ -20,11 +20,11 @@ Finally, clicking on the build link and then on Performance Report, you will get
 
 Basically, what Hudson does when a Load Test build is triggered is to load the testing script specified by JMeter (will come back to this a little bit later) and run it. The load testing script is simply a tiny bash script that launches all the tests that need to be executed. As JMeter is running this script, JMeter will take care of handling all the timing and counting needed to track the performance of each build. 
 
-To make things simpler, instead of handcrafting our own tests, normally the load testing script will just invoke some of our [Functional Fests](https://github.com/tropo/tropo2_functional_tester). These has a few advantages:
+To make things simpler, instead of handcrafting our own tests, normally the load testing script will just invoke some of our [Functional Fests](https://github.com/rayo/rayo-server_functional_tester). These has a few advantages:
 
    - The functional tests have a simple output. It does work or not. So it is easy to detect when something has failed. 
    - The functional tests are already written.
-   - By exercising the functional tests we are exercising the whole Tropo stack including the client application, in this case [Punchblock](https://github.com/tropo/punchblock).
+   - By exercising the functional tests we are exercising the whole Rayo stack including the client application, in this case [Punchblock](https://github.com/rayo/punchblock).
 
 Here you can find a [sample](https://github.com/mpermar/tropo-load-test/blob/master/scripts/script.sh) load testing script file:
 
@@ -41,15 +41,15 @@ echo "starting load test"
 cd $1
 echo "Launching rvm"
 rvm use ruby-1.8.7
-bundle exec rspec spec/tropo2-say_spec.rb -e "Should say something with TTS"
-bundle exec rspec spec/tropo2-ask_spec.rb -e "Should ask something with ASR and get the utterance back"
-bundle exec rspec spec/tropo2-say_spec.rb -e "Should say an audio URL and hangup"
+bundle exec rspec spec/rayo-say_spec.rb -e "Should say something with TTS"
+bundle exec rspec spec/rayo-ask_spec.rb -e "Should ask something with ASR and get the utterance back"
+bundle exec rspec spec/rayo-say_spec.rb -e "Should say an audio URL and hangup"
 exit
 ```
 
 The script file receives four parameters:
 
-   1. The directory of the Tropo Functional Tests. That's the place from where the tests will be run.
+   1. The directory of the Rayo Functional Tests. That's the place from where the tests will be run.
    2. The DRB port used for each test (JMeter will use a different DRB port per each spawned thread).
    3. The JID user to log in (JMeter will use a different jid per each spawned thread).
    4. The Tropo 1 SIP Uri.
@@ -58,7 +58,7 @@ So basically each script runs a set of functional tests and sets a few environme
 
 ### The JMeter plugin
 
-JMeter does not have any support for running shell scripts. However, in JMeter there is the concept of a [Java Request Sampler](http://jakarta.apache.org/jmeter/usermanual/component_reference.html#Java_Request) that lets the developer to run and meter any arbitrary Java code. So what we did is to create a special Java Sampler that runs the script that we have seen above. You can find the source code of the sampler in the [RSpecSamplerClient](https://github.com/mpermar/tropo-load-test/blob/master/src/main/java/com/tropo/jmeter/harness/RspecSamplerClient.java) class. 
+JMeter does not have any support for running shell scripts. However, in JMeter there is the concept of a [Java Request Sampler](http://jakarta.apache.org/jmeter/usermanual/component_reference.html#Java_Request) that lets the developer to run and meter any arbitrary Java code. So what we did is to create a special Java Sampler that runs the script that we have seen above. You can find the source code of the sampler in the [RSpecSamplerClient](https://github.com/mpermar/tropo-load-test/blob/master/src/main/java/com/rayo/jmeter/harness/RspecSamplerClient.java) class. 
 
 To add this sampler to JMeter, you need to copy it to JMeter's lib/extras folder. The sampler will then be available to be used from JMeter's user interface. 
 

@@ -1,10 +1,10 @@
 ## Punchblock Console
 
-The punchblock-console is a Ruby application that lets you easily use Rayo, our new XMPP based asynchronous protocol, to communicate with your Tropo 2 Server. 
+The punchblock-console is a Ruby application that lets you easily use Rayo, our new XMPP based asynchronous protocol, to communicate with your Rayo Server. 
 
 ## Requirements
 
-* The project is available here: [[https://github.com/tropo/punchblock]]
+* The project is available here: [[https://github.com/rayo/punchblock]]
 * You need to be running Ruby v1.8.7-p334+ or v1.9.2
 
 ## Installation 

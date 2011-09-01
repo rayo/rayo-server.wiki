@@ -1,18 +1,18 @@
-# Tropo 2 Administration and Monitoring Interface
+# Rayo Administration and Monitoring Interface
 
-Tropo 2 exposes an administration and monitoring interface based on Java MBeans. You can access these MBeans using any JMX enabled console and browse all the monitoring metrics that Tropo 2 exposes (and also to run administrative tasks). 
+Rayo exposes an administration and monitoring interface based on Java MBeans. You can access these MBeans using any JMX enabled console and browse all the monitoring metrics that Rayo exposes (and also to run administrative tasks). 
 
-Tropo's administration and monitoring interface also features a JSON-over-HTTP interface that gives you access to all the metrics and all the administrative operations from platforms other than Java. You can also use this interface to build your own dashboards if you prefer. 
+Rayo Server's administration and monitoring interface also features a JSON-over-HTTP interface that gives you access to all the metrics and all the administrative operations from platforms other than Java. You can also use this interface to build your own dashboards if you prefer. 
 
 # Browsing the JMX data
 
-All you need to do in order to browse the JMX information exposed by Tropo 2 is run a JMX console application. The most popular one is **jconsole**, which is shipped with every JDK. Assuming you have a JDK installed and Java is in your PATH, you only need to go to your command line and run:
+All you need to do in order to browse the JMX information exposed by Rayo is run a JMX console application. The most popular one is **jconsole**, which is shipped with every JDK. Assuming you have a JDK installed and Java is in your PATH, you only need to go to your command line and run:
 
 ```sh
   $ jconsole
 ```
 
-...and JConsole should pop up. JConsole's user interface is quite intuitive - you only need to select the process you want to monitor and the JMX dashboard will pop up. Choose the MBeans tab and browse to the com.tropo element in the JMX Beans tree at the left side of the dashboards.  That's it, you can browse all the Tropo 2 MBeans like in the picture below:
+...and JConsole should pop up. JConsole's user interface is quite intuitive - you only need to select the process you want to monitor and the JMX dashboard will pop up. Choose the MBeans tab and browse to the com.rayo element in the JMX Beans tree at the left side of the dashboards.  That's it, you can browse all the Rayo MBeans like in the picture below:
 
 ![JConsole](https://github.com/mpermar/tropo-load-test/blob/master/images/jconsole.png?raw=true)
 
@@ -24,27 +24,27 @@ Another nice option is [VisualVM](http://visualvm.java.net).
 
 # MBeans, attributes and operations
 
-In the section below we explain the different MBeans and attributes exposed by Tropo 2.
+In the section below we explain the different MBeans and attributes exposed by Rayo.
 
-Note that all the statistics and metrics exposed are not historical. They're tied to the lifespan of the Tropo 2 application, so if your server gets restarted, all the counters will start from 0.
+Note that all the statistics and metrics exposed are not historical. They're tied to the lifespan of the Rayo application, so if your server gets restarted, all the counters will start from 0.
 
 ## Application Information
 
 The **Info MBean** exposes information about the application, such as the version number and build number.
 
-JMX URL: `com.tropo:Type=INFO`
+JMX URL: `com.rayo:Type=INFO`
 
 Attributes Exposed:
 
-- **Version Number**: Tropo version number.
+- **Version Number**: Rayo Server version number.
 - **Build Number**: Build Number.
 - **Build Id**: Build Id. It includes the actual date of the build.
 
 ## Call Statistics 
 
-The **Call Statistics MBean** exposes statistic information about all the calls and verbs handled by your Tropo 2 server.
+The **Call Statistics MBean** exposes statistic information about all the calls and verbs handled by your Rayo server.
 
-JMX URL: `com.tropo:Type=Call Statistics`
+JMX URL: `com.rayo:Type=Call Statistics`
 
 Attributes exposed:
 
@@ -63,9 +63,9 @@ Attributes exposed:
 
 ## Calls
 
-The **Calls MBean** offers information about all the active calls and verbs in your Tropo 2 server. You are not only able to get counters about the active calls and verbs, but also access the actual live call and verb internal data.
+The **Calls MBean** offers information about all the active calls and verbs in your Rayo server. You are not only able to get counters about the active calls and verbs, but also access the actual live call and verb internal data.
 
-JMX URL: `com.tropo:Type=Calls`
+JMX URL: `com.rayo:Type=Calls`
 
 Attributes Exposed:
 
@@ -100,7 +100,7 @@ Attributes Exposed:
 
 The **Rayo Statistics MBean** exposes information about the Rayo subsystem. You get counters about the different XMPP stanzas that have been processed. 
 
-JMX URL: `com.tropo:Type=Rayo Statistics`
+JMX URL: `com.rayo:Type=Rayo Statistics`
 
 Attributes Exposed:
 
@@ -117,9 +117,9 @@ Attributes Exposed:
 
 ## Admin
 
-The **Admin MBean** exposes administrative operations that you can run in your Tropo 2 Server.
+The **Admin MBean** exposes administrative operations that you can run in your Rayo Server.
 
-JMX URL: `com.tropo:Type=Admin,name=Admin`
+JMX URL: `com.rayo:Type=Admin,name=Admin`
 
 Attributes exposed:
 
@@ -128,14 +128,14 @@ Attributes exposed:
 Operations exposed:
 
 - **enableQuiesce()**: Enables Quiesce mode. In this mode, no further messages and calls will be accepted.
-- **disableQuiesce()**: Disables Quiesce mode. This operation returns the Tropo 2 server to a normal operation mode.
-- **setLogLevel(logger,level)**: Allows you to alter the Log4j log level configuration for a specific logger at runtime. As a Logger, you can specify any package name like *com.tropo*, *com.voxeo*, *com.tropo.server* and so on. As level, you may use Log4j Log levels like: DEBUG, INFO, WARN, ERROR, etc.
+- **disableQuiesce()**: Disables Quiesce mode. This operation returns the Rayo server to a normal operation mode.
+- **setLogLevel(logger,level)**: Allows you to alter the Log4j log level configuration for a specific logger at runtime. As a Logger, you can specify any package name like *com.rayo*, *com.voxeo*, *com.rayo.server* and so on. As level, you may use Log4j Log levels like: DEBUG, INFO, WARN, ERROR, etc.
 
 ## CDR Mbeans
 
 The **CDRs MBean** lets you access to all the active CDRs in the system.
 
-JMX URL: `com.tropo:Type=Cdrs`
+JMX URL: `com.rayo:Type=Cdrs`
 
 Attributes exposed:
 
@@ -145,7 +145,7 @@ Depending on the CDR storage strategies that you are using (See [[CDR Support]])
 
 ### Filesystem-based CDR Storage configuration
 
-JMX URL: `com.tropo:Type=Admin,name=File CDR`
+JMX URL: `com.rayo:Type=Admin,name=File CDR`
 
 Operations exposed:
 
@@ -153,7 +153,7 @@ Operations exposed:
 
 ### XMPP PubSub based CDR Storage configuration
 
-JMX URL: `com.tropo:Type=Admin,name=Xmpp CDR`
+JMX URL: `com.rayo:Type=Admin,name=Xmpp CDR`
 
 Operations exposed:
 
@@ -161,7 +161,7 @@ Operations exposed:
 
 ### AMQP CDR Storage configuration
 
-JMX URL: `com.tropo:Type=Admin,name=Amqp CDR`
+JMX URL: `com.rayo:Type=Admin,name=Amqp CDR`
 
 Operations exposed:
 
@@ -169,10 +169,10 @@ Operations exposed:
 
 # JSON Interface
 
-The Rayo Administration and Monitoring JSON interface is available from the **/jmx** path. If your Tropo 2 installation is available at http://localhost:8080/tropo2, then you should run the following:
+The Rayo Administration and Monitoring JSON interface is available from the **/jmx** path. If your Rayo installation is available at http://localhost:8080/rayo, then you should run the following:
 
 ```sh
-  $ curl http://localhost:8080/tropo2/jmx
+  $ curl http://localhost:8080/rayo/jmx
 
   {"timestamp":1306490784,"status":200,"request":{"type":"version"},"value":{"protocol":"4.2","agent":"0.90","info":{}}} 
 ```
@@ -182,49 +182,49 @@ The Rayo Administration and Monitoring JSON interface is available from the **/j
 To access any of the exposed JMX attributes, you can simply send a GET or POST request with the **read** command along with the actual JMX URL that you want to access. For example, if you want to get access to the build information:
 
 ```sh
-  $ curl http://localhost:8080/tropo2/jmx/read/com.tropo:Type=Info
+  $ curl http://localhost:8080/rayo/jmx/read/com.rayo:Type=Info
 
-  {"timestamp":1306918843,"status":200,"request":{"mbean":"com.tropo:Type=Info","type":"read"},"value":{"BuildNumber":145,"VersionNumber":"2.0-SNAPSHOT","BuildId":"2011-06-01_08-51-13"}}martin@martin-ThinkPad-W500:~/Workspace-2.6.0/sipmethod-10/_dist/core/standard/bin$ 2011-06-01 11:00:43.681 DEBUG [http-0.0.0.0-8080-exec-1] #HTTP#: (o)HTTP/1.1 200\r\nContent-Type: text/plain;charset=utf-8\r\nContent-Length: 184\r\nDate: Wed, 01 Jun 2011 09:00:43 GMT\r\n\r\n
+  {"timestamp":1306918843,"status":200,"request":{"mbean":"com.rayo:Type=Info","type":"read"},"value":{"BuildNumber":145,"VersionNumber":"2.0-SNAPSHOT","BuildId":"2011-06-01_08-51-13"}}martin@martin-ThinkPad-W500:~/Workspace-2.6.0/sipmethod-10/_dist/core/standard/bin$ 2011-06-01 11:00:43.681 DEBUG [http-0.0.0.0-8080-exec-1] #HTTP#: (o)HTTP/1.1 200\r\nContent-Type: text/plain;charset=utf-8\r\nContent-Length: 184\r\nDate: Wed, 01 Jun 2011 09:00:43 GMT\r\n\r\n
 ```
 
 Or if you want to get access to the call statistics:
 
 ```sh
-  $ curl http://localhost:8080/tropo2/jmx/read/com.tropo:Type=Call%20Statistics
+  $ curl http://localhost:8080/rayo/jmx/read/com.rayo:Type=Call%20Statistics
 
-  {"timestamp":1306491113,"status":200,"request":{"mbean":"com.tropo:Type=Call Statistics","type":"read"},"value" {"IncomingCalls":3,"CallsAnswered":0,"CallsFailed":2,"CallsAccepted":0,"CallsBusy":0,"CallsRejected":0,"TotalCalls":3,"CallsRedirected":0,"CallsTimedout":0,"OutgoingCalls":0,"CallsHangedUp":0,"CallsEndedUnknownReason":0,"TotalVerbs":0}}
+  {"timestamp":1306491113,"status":200,"request":{"mbean":"com.rayo:Type=Call Statistics","type":"read"},"value" {"IncomingCalls":3,"CallsAnswered":0,"CallsFailed":2,"CallsAccepted":0,"CallsBusy":0,"CallsRejected":0,"TotalCalls":3,"CallsRedirected":0,"CallsTimedout":0,"OutgoingCalls":0,"CallsHangedUp":0,"CallsEndedUnknownReason":0,"TotalVerbs":0}}
 ```
 
 To get access to a specific attribute, just add it to the path:
 
 ```sh
-  $ curl http://localhost:8080/tropo2/jmx/read/com.tropo:Type=Call%20Statistics/IncomingCalls
+  $ curl http://localhost:8080/rayo/jmx/read/com.rayo:Type=Call%20Statistics/IncomingCalls
 
-  {"timestamp":1306491266,"status":200,"request":{"mbean":"com.tropo:Type=Call Statistics","attribute":"IncomingCalls","type":"read"},"value":3}
+  {"timestamp":1306491266,"status":200,"request":{"mbean":"com.rayo:Type=Call Statistics","attribute":"IncomingCalls","type":"read"},"value":3}
 ```
 
-As you have already seen from the attibutes description section above, Tropo 2 exposes arrays of more complex objects like live calls and verbs. To get access to one of these arrays, you just use the name:
+As you have already seen from the attibutes description section above, Rayo exposes arrays of more complex objects like live calls and verbs. To get access to one of these arrays, you just use the name:
 
 ```sh
-  $curl http://localhost:8080/tropo2/jmx/read/com.tropo:Type=Calls/ActiveCalls
+  $curl http://localhost:8080/rayo/jmx/read/com.rayo:Type=Calls/ActiveCalls
 
-  {"timestamp":1306491889,"status":200,"request":{"mbean":"com.tropo:Type=Calls","attribute":"ActiveCalls","type":"read"},"value":[{"headers":{"[Allow]":{"value":"INVITE","key":"Allow"},"[Max-Forwards]":{"value":"70","key":"Max-Forwards"},"[Subject]":{"value":"Phone call","key":"Subject"},"[To]":{"value":"PrismLocal <sip:userc@127.0.0.1:5060>","key":"To"},"[Content-Length]":{"value":"400","key":"Content-Length"},"[Contact]":{"value":"<sip:martin@127.0.0.1:6089>","key":"Contact"},"[Via]":{"value":"SIP\/2.0\/UDP 127.0.0.1:6089;rport=6089;branch=z9hG4bK1188342661","key":"Via"},"[User-Agent]":{"value":"Linphone\/3.3.2 (eXosip2\/3.3.0)","key":"User-Agent"},"[CSeq]":{"value":"20 INVITE","key":"CSeq"},"[Content-Type]":{"value":"application\/sdp","key":"Content-Type"},"[Call-ID]":{"value":"160283831","key":"Call-ID"},"[From]":{"value":"<sip:martin@192.168.1.33:6089>;tag=1360952042","key":"From"}},"callState":"ACCEPTED","address":"sip:martin@192.168.1.33:6089","invitor":"sip:martin@192.168.1.33:6089","peers":[],"verbs":[],"invitee":"sip:userc@127.0.0.1:5060","attributes":"[]","callId":"b05db3ae-4aaf-46a3-ad1e-7730cea59b2b"}]}
+  {"timestamp":1306491889,"status":200,"request":{"mbean":"com.rayo:Type=Calls","attribute":"ActiveCalls","type":"read"},"value":[{"headers":{"[Allow]":{"value":"INVITE","key":"Allow"},"[Max-Forwards]":{"value":"70","key":"Max-Forwards"},"[Subject]":{"value":"Phone call","key":"Subject"},"[To]":{"value":"PrismLocal <sip:userc@127.0.0.1:5060>","key":"To"},"[Content-Length]":{"value":"400","key":"Content-Length"},"[Contact]":{"value":"<sip:martin@127.0.0.1:6089>","key":"Contact"},"[Via]":{"value":"SIP\/2.0\/UDP 127.0.0.1:6089;rport=6089;branch=z9hG4bK1188342661","key":"Via"},"[User-Agent]":{"value":"Linphone\/3.3.2 (eXosip2\/3.3.0)","key":"User-Agent"},"[CSeq]":{"value":"20 INVITE","key":"CSeq"},"[Content-Type]":{"value":"application\/sdp","key":"Content-Type"},"[Call-ID]":{"value":"160283831","key":"Call-ID"},"[From]":{"value":"<sip:martin@192.168.1.33:6089>;tag=1360952042","key":"From"}},"callState":"ACCEPTED","address":"sip:martin@192.168.1.33:6089","invitor":"sip:martin@192.168.1.33:6089","peers":[],"verbs":[],"invitee":"sip:userc@127.0.0.1:5060","attributes":"[]","callId":"b05db3ae-4aaf-46a3-ad1e-7730cea59b2b"}]}
 ```
 
 If you want to access one of the elements of the array, then you only need to add the index to the path:
 
 ```sh
-  $ curl http://localhost:8080/tropo2/jmx/read/com.tropo:Type=Calls/ActiveCalls/0/
+  $ curl http://localhost:8080/rayo/jmx/read/com.rayo:Type=Calls/ActiveCalls/0/
 
-  {"timestamp":1306491938,"status":200,"request":{"mbean":"com.tropo:Type=Calls","path":"0","attribute":"ActiveCalls","type":"read"},"value":{"headers":{"[Allow]":{"value":"INVITE","key":"Allow"},"[Max-Forwards]":{"value":"70","key":"Max-Forwards"},"[Subject]":{"value":"Phone call","key":"Subject"},"[To]":{"value":"PrismLocal <sip:userc@127.0.0.1:5060>","key":"To"},"[Content-Length]":{"value":"400","key":"Content-Length"},"[Contact]":{"value":"<sip:martin@127.0.0.1:6089>","key":"Contact"},"[Via]":{"value":"SIP\/2.0\/UDP 127.0.0.1:6089;rport=6089;branch=z9hG4bK1188342661","key":"Via"},"[User-Agent]":{"value":"Linphone\/3.3.2 (eXosip2\/3.3.0)","key":"User-Agent"},"[CSeq]":{"value":"20 INVITE","key":"CSeq"},"[Content-Type]":{"value":"application\/sdp","key":"Content-Type"},"[Call-ID]":{"value":"160283831","key":"Call-ID"},"[From]":{"value":"<sip:martin@192.168.1.33:6089>;tag=1360952042","key":"From"}},"callState":"ACCEPTED","address":"sip:martin@192.168.1.33:6089","invitor":"sip:martin@192.168.1.33:6089","peers":[],"verbs":[],"invitee":"sip:userc@127.0.0.1:5060","attributes":"[]","callId":"b05db3ae-4aaf-46a3-ad1e-7730cea59b2b"}}
+  {"timestamp":1306491938,"status":200,"request":{"mbean":"com.rayo:Type=Calls","path":"0","attribute":"ActiveCalls","type":"read"},"value":{"headers":{"[Allow]":{"value":"INVITE","key":"Allow"},"[Max-Forwards]":{"value":"70","key":"Max-Forwards"},"[Subject]":{"value":"Phone call","key":"Subject"},"[To]":{"value":"PrismLocal <sip:userc@127.0.0.1:5060>","key":"To"},"[Content-Length]":{"value":"400","key":"Content-Length"},"[Contact]":{"value":"<sip:martin@127.0.0.1:6089>","key":"Contact"},"[Via]":{"value":"SIP\/2.0\/UDP 127.0.0.1:6089;rport=6089;branch=z9hG4bK1188342661","key":"Via"},"[User-Agent]":{"value":"Linphone\/3.3.2 (eXosip2\/3.3.0)","key":"User-Agent"},"[CSeq]":{"value":"20 INVITE","key":"CSeq"},"[Content-Type]":{"value":"application\/sdp","key":"Content-Type"},"[Call-ID]":{"value":"160283831","key":"Call-ID"},"[From]":{"value":"<sip:martin@192.168.1.33:6089>;tag=1360952042","key":"From"}},"callState":"ACCEPTED","address":"sip:martin@192.168.1.33:6089","invitor":"sip:martin@192.168.1.33:6089","peers":[],"verbs":[],"invitee":"sip:userc@127.0.0.1:5060","attributes":"[]","callId":"b05db3ae-4aaf-46a3-ad1e-7730cea59b2b"}}
 ```
 
 Then to access any attribute of that array element you proceed as usual:
 
 ```sh
-  $ curl http://localhost:8080/tropo2/jmx/read/com.tropo:Type=Calls/ActiveCalls/0/callState
+  $ curl http://localhost:8080/rayo/jmx/read/com.rayo:Type=Calls/ActiveCalls/0/callState
 
-  {"timestamp":1306492020,"status":200,"request":{"mbean":"com.tropo:Type=Calls","path":"0\ callState","attribute":"ActiveCalls","type":"read"},"value":"ACCEPTED"}
+  {"timestamp":1306492020,"status":200,"request":{"mbean":"com.rayo:Type=Calls","path":"0\ callState","attribute":"ActiveCalls","type":"read"},"value":"ACCEPTED"}
 ```
 
 ## Executing operations
@@ -232,30 +232,30 @@ Then to access any attribute of that array element you proceed as usual:
 To execute operations, you use the **exec** path. For example, to enable quiesce mode we would run:
 
 ```sh
-  $ curl http://localhost:8080/tropo2/jmx/exec/com.tropo:Type=Admin,name=Admin/enableQuiesce
+  $ curl http://localhost:8080/rayo/jmx/exec/com.rayo:Type=Admin,name=Admin/enableQuiesce
 
-  {"timestamp":1306492257,"status":200,"request":{"operation":"enableQuiesce","mbean":"com.tropo:Type=Admin,name=Admin","type":"exec"},"value":null}
+  {"timestamp":1306492257,"status":200,"request":{"operation":"enableQuiesce","mbean":"com.rayo:Type=Admin,name=Admin","type":"exec"},"value":null}
 ```
 
 Then to disable it:
 
 ```sh
-  $ curl http://localhost:8080/tropo2/jmx/exec/com.tropo:Type=Admin,name=Admin/disableQuiesce
+  $ curl http://localhost:8080/rayo/jmx/exec/com.rayo:Type=Admin,name=Admin/disableQuiesce
 
-  {"timestamp":1306492296,"status":200,"request":{"operation":"disableQuiesce","mbean":"com.tropo:Type=Admin,name=Admin","type":"exec"},"value":null}
+  {"timestamp":1306492296,"status":200,"request":{"operation":"disableQuiesce","mbean":"com.rayo:Type=Admin,name=Admin","type":"exec"},"value":null}
 ```
 
 ## Executing operations with arguments
 
-To pass any arguments to a MBean operation, you only need to append the required parameters to the HTTP path.  For example, if you wish to change the Log4j log level for the Logger **com.tropo** to **DEBUG** you only need to run the following:
+To pass any arguments to a MBean operation, you only need to append the required parameters to the HTTP path.  For example, if you wish to change the Log4j log level for the Logger **com.rayo** to **DEBUG** you only need to run the following:
 
 ```sh
-$ curl http://localhost:8080/tropo2/jmx/exec/com.tropo:Type=Admin,name=Admin/setLogLevel/com.tropo/debug
+$ curl http://localhost:8080/rayo/jmx/exec/com.rayo:Type=Admin,name=Admin/setLogLevel/com.rayo/debug
 ```
 
 ## Security ##
 
-Security is controlled with the [jolokia-access.xml](https://github.com/tropo/tropo2/blob/master/tropo-war/src/main/resources/jolokia-access.xml) configuration file. In that file, you can configure which hosts will have access to the MBeans, which operations may be executed, which HTTP methods are supported or you can also explicitly allow or deny access to specific MBeans. 
+Security is controlled with the [jolokia-access.xml](https://github.com/rayo/rayo-server/blob/master/rayo-war/src/main/resources/jolokia-access.xml) configuration file. In that file, you can configure which hosts will have access to the MBeans, which operations may be executed, which HTTP methods are supported or you can also explicitly allow or deny access to specific MBeans. 
 
 The security constraints are manged with Jolokia. Feel free to check the security documentation [here](http://www.jolokia.org/reference/html/security.html#security-policy-location).
 
@@ -265,11 +265,11 @@ That was easy, wasn't it? Most of the credit should go to the guys who created t
 
 ## Admin Dashboard
 
-Tropo 2 also features an administration dashboard that you can use to track your MBeans. This dashboard uses [Jolokia's JavaScript client library](http://www.jolokia.org/jolokia-client-parent/jolokia-client-javascript/index.html), JQuery and HighCharts to create a nice and easy to configure dashboard interface that lets you create your own management dashboards in a matter of minutes. Here is a sample dashboard:
+Rayo also features an administration dashboard that you can use to track your MBeans. This dashboard uses [Jolokia's JavaScript client library](http://www.jolokia.org/jolokia-client-parent/jolokia-client-javascript/index.html), JQuery and HighCharts to create a nice and easy to configure dashboard interface that lets you create your own management dashboards in a matter of minutes. Here is a sample dashboard:
 
 ![Sample Dashboard](https://github.com/mpermar/tropo-load-test/blob/master/images/jmx-dashboard.png?raw=true)
 
-Dashboards are easily configurable by just adding small chunks of code to a JavaScript configuration file. Tropo 2 comes with a very simple default dashboard that you can view by browsing to the URL `http://YOUR_SERVER/admin.html` ([source code here](https://github.com/tropo/tropo2/blob/master/tropo-war/src/main/webapp/admin.html)). That dashboard can be configured by editing the [jmx.js](https://github.com/tropo/tropo2/blob/master/tropo-war/src/main/webapp/js/jmx.js) configuration file.
+Dashboards are easily configurable by just adding small chunks of code to a JavaScript configuration file. Rayo comes with a very simple default dashboard that you can view by browsing to the URL `http://YOUR_SERVER/admin.html` ([source code here](https://github.com/rayo/rayo-server/blob/master/rayo-war/src/main/webapp/admin.html)). That dashboard can be configured by editing the [jmx.js](https://github.com/rayo/rayo-server/blob/master/rayo-war/src/main/webapp/js/jmx.js) configuration file.
 
 For example, adding a new chart that shows two line graphs with the actual memory usage of your server in the dashboard is as easy as writing a few lines of JavaScript code:
 

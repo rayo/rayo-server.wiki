@@ -1,4 +1,4 @@
-Tropo 2 lets you configure how you want to store your CDRs. Basically there is four different storage options:
+Rayo lets you configure how you want to store your CDRs. Basically there is four different storage options:
 
   * Filesystem
   * JMS destinations
@@ -9,9 +9,9 @@ Additionally you can write and plug very easily your own CDR storage implementat
 
 ## The CDR
 
-This is a sample CDR. Note that Tropo 2 is currently under ongoing development so this structure may be slightly changed at the time of reading this. 
+This is a sample CDR. Note that Rayo is currently under ongoing development so this structure may be slightly changed at the time of reading this. 
 
-A Tropo 2 CDR is typically made of a set of attributes that define the call and a complete transcript that shows how the call has gone through the system. This is an example:
+A Rayo CDR is typically made of a set of attributes that define the call and a complete transcript that shows how the call has gone through the system. This is an example:
 
 ```xml
 <?xml version="1.0"?>
@@ -50,11 +50,11 @@ A Tropo 2 CDR is typically made of a set of attributes that define the call and 
 
 ## Configuring CDR storage
 
-CDR storage configuration is done via editing the [tropo-context.xml](https://github.com/tropo/tropo2/blob/master/tropo-server/src/main/resources/tropo-context.xml) Spring configuration file. The following snippet shows a sample configuration that has enabled all the different types of supported CDR storages.
+CDR storage configuration is done via editing the [rayo-context.xml](https://github.com/rayo/rayo-server/blob/master/rayo-server/src/main/resources/rayo-context.xml) Spring configuration file. The following snippet shows a sample configuration that has enabled all the different types of supported CDR storages.
 
 ```xml
-  	<bean id="cdrErrorHandler" class="com.tropo.server.cdr.DefaultErrorHandler"/>
-  	<bean id="cdrManager" class="com.tropo.server.CdrManager">
+  	<bean id="cdrErrorHandler" class="com.rayo.server.cdr.DefaultErrorHandler"/>
+  	<bean id="cdrManager" class="com.rayo.server.CdrManager">
   		<property name="errorHandler" ref="cdrErrorHandler"/>
   		<property name="storageStrategies">
   			<list>
@@ -67,11 +67,11 @@ CDR storage configuration is done via editing the [tropo-context.xml](https://gi
   	</bean>
 ```
 
-Let's go through that file. The first line defines an [error handler](https://github.com/tropo/tropo2/blob/master/tropo-server/src/main/java/com/tropo/server/cdr/CdrErrorHandler.java) that will be used to handle exceptions. Tropo 2 comes with a default error handler that logs every error to the console, but you can provide your own error handlers should you want to. 
+Let's go through that file. The first line defines an [error handler](https://github.com/rayo/rayo-server/blob/master/rayo-server/src/main/java/com/rayo/server/cdr/CdrErrorHandler.java) that will be used to handle exceptions. Rayo comes with a default error handler that logs every error to the console, but you can provide your own error handlers should you want to. 
 
-The second bean configured is the CDR Manager. First we set up the error handler, and the second part of the bean is a list of [storage strategies](https://github.com/tropo/tropo2/blob/master/tropo-server/src/main/java/com/tropo/server/cdr/CdrStorageStrategy.java). In this example, we are enabling all the available storage strategies that come bundled with Tropo 2, a filesystem-based storage strategy, a JMS-based storage strategy, an XMPP PubSub storage strategy and an AMQP CDR storage strategy. But, again, you can create your own implementations of the [CdrStorageStrategy](https://github.com/tropo/tropo2/blob/master/tropo-server/src/main/java/com/tropo/server/cdr/CdrStorageStrategy.java) interface if you need it. 
+The second bean configured is the CDR Manager. First we set up the error handler, and the second part of the bean is a list of [storage strategies](https://github.com/rayo/rayo-server/blob/master/rayo-server/src/main/java/com/rayo/server/cdr/CdrStorageStrategy.java). In this example, we are enabling all the available storage strategies that come bundled with Rayo, a filesystem-based storage strategy, a JMS-based storage strategy, an XMPP PubSub storage strategy and an AMQP CDR storage strategy. But, again, you can create your own implementations of the [CdrStorageStrategy](https://github.com/rayo/rayo-server/blob/master/rayo-server/src/main/java/com/rayo/server/cdr/CdrStorageStrategy.java) interface if you need it. 
 
-When multiple storage strategies are set, Tropo 2 will deliver the CDR to all strategies. In the example above, Tropo 2 would first store the CDR in an audit log using the fileCdrStorageStrategy, then it would send the CDR to a JMS queue using the jmsCdrStorageStrategy, third it would send the CDR to a PubSub node within an XMPP server and finally it would deliver the CDR to an AMQP destination. 
+When multiple storage strategies are set, Rayo will deliver the CDR to all strategies. In the example above, Rayo would first store the CDR in an audit log using the fileCdrStorageStrategy, then it would send the CDR to a JMS queue using the jmsCdrStorageStrategy, third it would send the CDR to a PubSub node within an XMPP server and finally it would deliver the CDR to an AMQP destination. 
 
 Below you will learn how to enable all the individual CDR storage strategies:
 
@@ -80,7 +80,7 @@ Below you will learn how to enable all the individual CDR storage strategies:
 The file system based storage lets you specify a file where your CDRs will stored. The definition is as follows:
 
 ```xml
-  	<bean id="fileCdrStorageStrategy" class="com.tropo.server.cdr.FileCdrStorageStrategy" 
+  	<bean id="fileCdrStorageStrategy" class="com.rayo.server.cdr.FileCdrStorageStrategy" 
   		  init-method="init"
   		  destroy-method="shutdown">
   		<property name="path" value="/tmp/test.log"/>
@@ -107,7 +107,7 @@ The JMS based CDR storage lets you send CDRs to any JMS queue. You only need to 
 		</entry>
         </util:map>
   	
-  	<bean id="jmsCdrStorageStrategy" class="com.tropo.server.cdr.JMSCdrStorageStrategy" 
+  	<bean id="jmsCdrStorageStrategy" class="com.rayo.server.cdr.JMSCdrStorageStrategy" 
   		  init-method="init"
   		  destroy-method="shutdown">
 		<property name="environment" ref="env"/>
@@ -118,7 +118,7 @@ The JMS based CDR storage lets you send CDRs to any JMS queue. You only need to 
 
 Don't let the verbosity of this configuration to scare you. It is fairly simple. First there is a map of configuration options defined by the util:map block of code. In that map you need to define two options:
 
-  * Initial Context Factory: You need to define the class that is used to create connections with your JMS server. This value depends on the application server you are going to use. Please also remember that whatever connection factory you use, you will need to include a JAR file with that class in your application. So for example, on the above example you would have to include activemq-core.jar in your WEB-INF/lib folder when deploying Tropo 2's WAR file.
+  * Initial Context Factory: You need to define the class that is used to create connections with your JMS server. This value depends on the application server you are going to use. Please also remember that whatever connection factory you use, you will need to include a JAR file with that class in your application. So for example, on the above example you would have to include activemq-core.jar in your WEB-INF/lib folder when deploying Rayo's WAR file.
   * Provider URL: The URL of your JMS Server like for example tcp://localhost:61616
 
 Finally, in the bean section you need to define a couple of extra variables:
@@ -131,14 +131,14 @@ Finally, in the bean section you need to define a couple of extra variables:
 The XMPP based CDR storage lets you publish CDRs to any PubSub destination. You will only have to define the connection settings for the XMPP server and the name of the node where the CDRs will be sent. Here is an example:
 
 ```xml
-  	<bean id="xmppCdrStorageStrategy" class="com.tropo.server.cdr.XmppCdrStorageStrategy"
+  	<bean id="xmppCdrStorageStrategy" class="com.rayo.server.cdr.XmppCdrStorageStrategy"
   		  init-method="init"
   		  destroy-method="shutdown">
   		  <property name="server" value="yourxmppserverhere"/>
   		  <property name="port" value="5222"/>
   		  <property name="username" value="admin"/>
   		  <property name="password" value="admin"/>
-  		  <property name="node" value="tropo-cdr"/>
+  		  <property name="node" value="rayo-cdr"/>
   	</bean>
 ```
 
@@ -155,15 +155,15 @@ So, as you can see on the code above, you only need to define a few variables:
 The AMQP based CDR storage lets you publish CDRs to any AMQP destination. You will only have to define the connection settings for the XMPP server and the name of the node where the CDRs will be sent. Here is an example that uses RabbitMQ:
 
 ```xml
-  	<bean id="amqpCdrStorageStrategy" class="com.tropo.server.cdr.AmqpCdrStorageStrategy"
+  	<bean id="amqpCdrStorageStrategy" class="com.rayo.server.cdr.AmqpCdrStorageStrategy"
   		  init-method="init"
   		  destroy-method="shutdown">
   		  <property name="server" value="localhost"/>
   		  <property name="port" value="5672"/>
   		  <property name="username" value="guest"/>
   		  <property name="password" value="guest"/>
-  		  <property name="exchange" value="tropo-exchange"/>
-  		  <property name="route" value="tropo-route"/>
+  		  <property name="exchange" value="rayo-exchange"/>
+  		  <property name="route" value="rayo-route"/>
   	</bean>
 ```
 
@@ -180,17 +180,17 @@ And that is it. Any consumer subscribed to the specified exchange and route will
 
 ## Viewing active CDRs in real time
 
-You can view active CDRs in real time by using JMX. Check out the JMX [[Tropo 2 Monitoring]] wiki page to find out how. 
+You can view active CDRs in real time by using JMX. Check out the JMX [[Rayo Monitoring]] wiki page to find out how. 
 
 ## Configuring CDR storage in real time
 
-Some CDR storage services can be configured by using JMX. Be sure to check out the JMX [[Tropo 2 Monitoring]] wiki page to find out how.
+Some CDR storage services can be configured by using JMX. Be sure to check out the JMX [[Rayo Monitoring]] wiki page to find out how.
 
 ## Plugging in your own CDR Storage implementations
 
 Chances are you don't want to use any of the provided CDR Storage mechanisms. You may want to store CDR in other places like Databases, or send the CDR to your Web Services or store them at remote locations like Amazon S3. In such cases you can plug your own CDR Storage implementations into Tropo very easily thanks to the SPI support. 
 
-The first thing you need to do is to create a service that implements the [CdrStorageStrategy](https://github.com/tropo/tropo2/blob/master/tropo-server/src/main/java/com/tropo/server/cdr/CdrStorageStrategy.java) interface:
+The first thing you need to do is to create a service that implements the [CdrStorageStrategy](https://github.com/rayo/rayo-server/blob/master/rayo-server/src/main/java/com/rayo/server/cdr/CdrStorageStrategy.java) interface:
 
 ```java
 public interface CdrStorageStrategy {
@@ -206,7 +206,7 @@ Once you got your service ready you need to package it in a JAR file. But before
 Basically you need to create the following text file and add it to your JAR file:
 
 ```text
-   META-INF/services/com.tropo.server.cdr.CdrStorageStrategy
+   META-INF/services/com.rayo.server.cdr.CdrStorageStrategy
 ```
 
 And inside that text file you add one line for each of your implementations of the CdrStorageStrategy interface, like for example
@@ -215,4 +215,4 @@ And inside that text file you add one line for each of your implementations of t
 com.acme.company.S3CdrStorageStrategy    # Amazon S3 based CDR Storage Service
 ```
 
-And that is it. You can find an example of such file [here](https://github.com/tropo/tropo2/blob/master/tropo-server/src/main/resources/META-INF/services/com.tropo.server.cdr.CdrStorageStrategy).
+And that is it. You can find an example of such file [here](https://github.com/rayo/rayo-server/blob/master/rayo-server/src/main/resources/META-INF/services/com.rayo.server.cdr.CdrStorageStrategy).
