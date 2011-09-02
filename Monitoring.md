@@ -115,6 +115,17 @@ Attributes Exposed:
 - **Message Stanzas Received**: Number of XMPP message stanzas received.
 - **Presence Stanzas Received**: Number of XMPP presence stanzas received.
 
+## Mixer Statistics
+
+The **Mixer Statistics MBean** exposes information about the Mixers
+
+JMX URL: `com.rayo:Type=Mixer Statistics`
+
+Attributes Exposed:
+
+- **ActiveMixersCount**: Number of active mixers.
+- **TotalMixers**: Total number of mixers that have been created.
+
 ## Admin
 
 The **Admin MBean** exposes administrative operations that you can run in your Rayo Server.
