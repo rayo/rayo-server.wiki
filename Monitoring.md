@@ -44,7 +44,7 @@ Attributes Exposed:
 
 The **Call Statistics MBean** exposes statistic information about all the calls and verbs handled by your Rayo server.
 
-JMX URL: `com.rayo:Type=Call Statistics`
+JMX URL: `com.rayo:Type=CallStatistics`
 
 Attributes exposed:
 
@@ -100,7 +100,7 @@ Attributes Exposed:
 
 The **Rayo Statistics MBean** exposes information about the Rayo subsystem. You get counters about the different XMPP stanzas that have been processed. 
 
-JMX URL: `com.rayo:Type=Rayo Statistics`
+JMX URL: `com.rayo:Type=Rayo`
 
 Attributes Exposed:
 
@@ -119,7 +119,7 @@ Attributes Exposed:
 
 The **Mixer Statistics MBean** exposes information about the Mixers
 
-JMX URL: `com.rayo:Type=Mixer Statistics`
+JMX URL: `com.rayo:Type=MixerStatistics`
 
 Attributes Exposed:
 
@@ -201,17 +201,17 @@ To access any of the exposed JMX attributes, you can simply send a GET or POST r
 Or if you want to get access to the call statistics:
 
 ```sh
-  $ curl http://localhost:8080/rayo/jmx/read/com.rayo:Type=Call%20Statistics
+  $ curl http://localhost:8080/rayo/jmx/read/com.rayo:Type=CallStatistics
 
-  {"timestamp":1306491113,"status":200,"request":{"mbean":"com.rayo:Type=Call Statistics","type":"read"},"value" {"IncomingCalls":3,"CallsAnswered":0,"CallsFailed":2,"CallsAccepted":0,"CallsBusy":0,"CallsRejected":0,"TotalCalls":3,"CallsRedirected":0,"CallsTimedout":0,"OutgoingCalls":0,"CallsHangedUp":0,"CallsEndedUnknownReason":0,"TotalVerbs":0}}
+  {"timestamp":1306491113,"status":200,"request":{"mbean":"com.rayo:Type=CallStatistics","type":"read"},"value" {"IncomingCalls":3,"CallsAnswered":0,"CallsFailed":2,"CallsAccepted":0,"CallsBusy":0,"CallsRejected":0,"TotalCalls":3,"CallsRedirected":0,"CallsTimedout":0,"OutgoingCalls":0,"CallsHangedUp":0,"CallsEndedUnknownReason":0,"TotalVerbs":0}}
 ```
 
 To get access to a specific attribute, just add it to the path:
 
 ```sh
-  $ curl http://localhost:8080/rayo/jmx/read/com.rayo:Type=Call%20Statistics/IncomingCalls
+  $ curl http://localhost:8080/rayo/jmx/read/com.rayo:Type=CallStatistics/IncomingCalls
 
-  {"timestamp":1306491266,"status":200,"request":{"mbean":"com.rayo:Type=Call Statistics","attribute":"IncomingCalls","type":"read"},"value":3}
+  {"timestamp":1306491266,"status":200,"request":{"mbean":"com.rayo:Type=CallStatistics","attribute":"IncomingCalls","type":"read"},"value":3}
 ```
 
 As you have already seen from the attibutes description section above, Rayo exposes arrays of more complex objects like live calls and verbs. To get access to one of these arrays, you just use the name:
