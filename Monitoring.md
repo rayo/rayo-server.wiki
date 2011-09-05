@@ -14,11 +14,11 @@ All you need to do in order to browse the JMX information exposed by Rayo is run
 
 ...and JConsole should pop up. JConsole's user interface is quite intuitive - you only need to select the process you want to monitor and the JMX dashboard will pop up. Choose the MBeans tab and browse to the com.rayo element in the JMX Beans tree at the left side of the dashboards.  That's it, you can browse all the Rayo MBeans like in the picture below:
 
-![JConsole](https://github.com/mpermar/tropo-load-test/blob/master/images/jconsole.png?raw=true)
+![JConsole](https://github.com/rayo/rayo-load-tests/blob/master/images/jconsole.png?raw=true)
 
 I'd recommend [JRockit's mission control](http://download.oracle.com/docs/cd/E13150_01/jrockit_jvm/jrockit/tools/index.html), which comes as a binary tool bundled within [JRockit's JDK](http://download.oracle.com/docs/cd/E13150_01/jrockit_jvm/jrockit/tools/index.html) and is a very powerful management console with a much nicer user interface. The drawback is you need to download the JRockit JDK and you need to run your application (i.e. you application server) using that JDK. This is a screenshot of Mission Control in action:
 
-![JConsole](https://github.com/mpermar/tropo-load-test/blob/master/images/jrmc.png?raw=true)
+![JConsole](https://github.com/rayo/rayo-load-tests/blob/master/images/jrmc.png?raw=true)
 
 Another nice option is [VisualVM](http://visualvm.java.net).
 
@@ -278,7 +278,7 @@ That was easy, wasn't it? Most of the credit should go to the guys who created t
 
 Rayo also features an administration dashboard that you can use to track your MBeans. This dashboard uses [Jolokia's JavaScript client library](http://www.jolokia.org/jolokia-client-parent/jolokia-client-javascript/index.html), JQuery and HighCharts to create a nice and easy to configure dashboard interface that lets you create your own management dashboards in a matter of minutes. Here is a sample dashboard:
 
-![Sample Dashboard](https://github.com/mpermar/tropo-load-test/blob/master/images/jmx-dashboard.png?raw=true)
+![Sample Dashboard](https://github.com/rayo/rayo-load-tests/blob/master/images/jmx-dashboard.png?raw=true)
 
 Dashboards are easily configurable by just adding small chunks of code to a JavaScript configuration file. Rayo comes with a very simple default dashboard that you can view by browsing to the URL `http://YOUR_SERVER/admin.html` ([source code here](https://github.com/rayo/rayo-server/blob/master/rayo-war/src/main/webapp/admin.html)). That dashboard can be configured by editing the [jmx.js](https://github.com/rayo/rayo-server/blob/master/rayo-war/src/main/webapp/js/jmx.js) configuration file.
 
