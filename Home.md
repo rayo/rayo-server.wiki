@@ -5,6 +5,12 @@ For Everyone
 * [[Introduction]]
 * [[Rayo Specification]]
 * [[Tropo Rayo Extensions]]
+* [[Output Component]]
+* [[Input Component]]
+* [[Record Component]]
+* [[Join API]]
+* [[Active Speaker]]
+* [[DTMF Command]]
 * [[Monitoring]]
 * [[Reporting and CDR]]
 * [[Changelog]]
@@ -22,10 +28,4 @@ For Developers
 
 In the works (EXPERIMENTAL)
 --------------
-* [[Output Component]]
-* [[Input Component]]
-* [[Record Component]]
-* [[Join API]]
 * [[Clustering]]
-* [[Active Speaker]]
-* [[DTMF Command]]
