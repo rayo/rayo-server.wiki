@@ -4,8 +4,6 @@ Rayo is a message-oriented XML protocol for controlling phone calls, audio mixer
 
 So why another protocol? While call and media control protocols are nothing new, existing options are either way too low level and difficult to use (e.g. SIP, MRCP, MGCP, etc.) or far too restrictive for highly interactive applications (e.g. VoiceXML, TwiML). Rayo bridges the gap by providing a unified call+media control protocol that’s both simple to use yet flexible enough to adapt to a wide array of network scenarios.
 
-![Bridging the Gap](https://s3.amazonaws.com/rayo-images/1-bridgingthegap.png)
-
 Key Features
 ------------
 
@@ -21,11 +19,11 @@ Clients and Servers
 ===================
 Rayo is a client/server protocol. The server interfaces with low level telephony components while the client controls calls by sending XML messages to the server. The communication between client and server is bidirectional with the client sending commands to the server and the server sending events to the client.
 
-![Server to Client](https://s3.amazonaws.com/rayo-images/server2client.png)
+![Server to Client](http://rayo.org/images/spec/server2client.png)
 
 Server informing client of a new incoming call (Offer Event)
 
-![Server to Client](https://s3.amazonaws.com/rayo-images/client2server.png)
+![Server to Client](http://rayo.org/images/spec/client2server.png)
 
 Client telling server to answer the call (Answer Command)
 
@@ -39,7 +37,7 @@ Rayo over XMPP
 ===============
 XMPP provides a secure channel for routing small XML messages between networks in close to real-time.  The key points here are **routing** and **federation**. 
 
-![Rayo over XMPP](https://s3.amazonaws.com/rayo-images/2-xmppfederation.png)
+![Rayo over XMPP](http://rayo.org/images/spec/xmppfederation.png)
 
 This diagram shows a call (‘7bace1’) being controlled by an XMPP client logged in as app1@acme.com. Don’t worry about the details here, the concept is that app1@acme.com does not need to explicitly trust the rayo.net domain. Nor does it need to establish a direct connection to rayo.net. Instead, the client domain (i.e. acme.com) creates a trust boundary on behalf of the client. Messages flow quickly and efficiently between these trust boundaries via persistent TCP sockets.
 
@@ -57,11 +55,11 @@ To demonstrate further, let’s use a fictitious cloud telephony service named R
 
 First, the developer creates a new application by providing a name and are code.
 
-![Provisioning Step 1](https://s3.amazonaws.com/rayo-images/3-NewApp1.png)
+![Provisioning Step 1](http://rayo.org/images/spec/wizard1.png)
 
 Next, the developer binds an XMPP address with the application.
 
-![Provisioning Step 1](https://s3.amazonaws.com/rayo-images/4-NewApp2.png)
+![Provisioning Step 1](http://rayo.org/images/spec/wizard2.png)
 
 When selecting “Finish”, the Rayo.net domain will initiate a presence subscription (http://xmpp.org/rfcs/rfc3921.html#sub) with the specified JID; in this case partycalls@acme.com.
 
