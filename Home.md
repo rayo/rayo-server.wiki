@@ -14,6 +14,7 @@ For Everyone
 * [[Monitoring]]
 * [[Reporting and CDR]]
 * [[Rayo Server Dashboard]]
+* [[Rayo Debug Console]]
 * [[Changelog]]
 
 For Developers
