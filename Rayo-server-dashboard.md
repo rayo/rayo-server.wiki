@@ -2,8 +2,7 @@ The Rayo Server Dashboard lets you check very quickly the status of your Rayo Se
 
 You should view something like this:
 
-![Rayo Server Dashboard](https://github.com/rayo/rayo-server.wiki/blob/master/images/dashboard.png?raw=true)
-
+[[/images/dashboard.png]]
 
 Setting up permissions
 ----------------------
