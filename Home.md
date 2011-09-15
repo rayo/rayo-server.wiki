@@ -13,6 +13,7 @@ For Everyone
 * [[DTMF Command]]
 * [[Monitoring]]
 * [[Reporting and CDR]]
+* [[Rayo Server Dashboard]]
 * [[Changelog]]
 
 For Developers
