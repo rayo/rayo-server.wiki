@@ -280,7 +280,7 @@ Rayo also features an administration dashboard that you can use to track your MB
 
 ![Sample Dashboard](https://github.com/rayo/rayo-load-tests/blob/master/images/jmx-dashboard.png?raw=true)
 
-Dashboards are easily configurable by just adding small chunks of code to a JavaScript configuration file. Rayo comes with a very simple default dashboard that you can view by browsing to the URL `http://YOUR_SERVER/admin.html` ([source code here](https://github.com/rayo/rayo-server/blob/master/rayo-war/src/main/webapp/admin.html)). That dashboard can be configured by editing the [jmx.js](https://github.com/rayo/rayo-server/blob/master/rayo-war/src/main/webapp/js/jmx.js) configuration file.
+Dashboards are easily configurable by just adding small chunks of code to a JavaScript configuration file. Rayo comes with a very simple default dashboard that you can view by browsing to the URL `http://YOUR_SERVER/rayo`. That dashboard can be configured by editing the [jmx.js](https://github.com/rayo/rayo-server/blob/master/rayo-war/src/main/webapp/js/jmx.js) configuration file.
 
 For example, adding a new chart that shows two line graphs with the actual memory usage of your server in the dashboard is as easy as writing a few lines of JavaScript code:
 
@@ -298,3 +298,15 @@ For example, adding a new chart that shows two line graphs with the actual memor
 		}
 	]);
 ```
+
+## Log4j configuration
+
+When you set Prism's log4j to a DEBUG level then the amount of HTTP requests that a dashboard makes to Prism (one per second) can create a really verbose sipmethod.log log file which makes very difficult to find anything on it. One workaround for this issue is to edit the $PRISM_HOME/conf/log4j.properties file and add the following lines to it:
+
+```sh
+log4j.logger.com.micromethod.sipmethod.server.http=INFO 
+log4j.logger.com.micromethod.sipmethod.server.container.impl.http=INFO 
+log4j.logger.com.micromethod.sipmethod.server.container.impl.filter=INFO 
+```
+
+which will disable DEBUG log level for the packages above.
