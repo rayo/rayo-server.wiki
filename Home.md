@@ -4,7 +4,6 @@ For Everyone
 ------------
 * [[Introduction]]
 * [[Rayo Specification]]
-* [[Tropo Rayo Extensions]]
 * [[Output Component]]
 * [[Input Component]]
 * [[Record Component]]
