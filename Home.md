@@ -25,7 +25,7 @@ For Developers
 * [[Creating your own Storage Service for recordings]]
 * [[Creating and Running Load Tests]]
 * [[Message Interceptors]]
-* [[Forwarding events to your XMPP domain]] ( JID Lookup Service )
+* [[Forwarding events to your XMPP domain ( JID Lookup Service )]]
 
 In the works (EXPERIMENTAL)
 --------------
