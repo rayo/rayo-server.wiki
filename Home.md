@@ -25,6 +25,7 @@ For Developers
 * [[Creating your own Storage Service for recordings]]
 * [[Creating and Running Load Tests]]
 * [[Message Interceptors]]
+* [[Forwarding events to your XMPP domain]]
 
 In the works (EXPERIMENTAL)
 --------------
