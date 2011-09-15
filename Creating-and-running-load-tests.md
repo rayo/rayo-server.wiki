@@ -6,15 +6,15 @@ We have made this project Open Source so you can check all the [Maven configurat
 
 Within our [Hudson box](http://hudson.voxeolabs.com) a new build reflect the status of the load tests:
 
-![Hudson 1](https://github.com/mpermar/rayo-load-tests/blob/master/images/load1.png?raw=true)
+![Hudson 1](https://github.com/rayo/rayo-load-tests/blob/master/images/load1.png?raw=true)
 
 You can click on the build link to get access to the build details. Within that page, you will find now a couple of charts that show the results of the load tests:
 
-![Hudson 2](https://github.com/mpermar/rayo-load-tests/blob/master/images/load2.png?raw=true)
+![Hudson 2](https://github.com/rayo/rayo-load-tests/blob/master/images/load2.png?raw=true)
 
 Finally, clicking on the build link and then on Performance Report, you will get access to the actual load tests numeric results:
 
-![Hudson 3](https://github.com/mpermar/rayo-load-tests/blob/master/images/load3.png?raw=true)
+![Hudson 3](https://github.com/rayo/rayo-load-tests/blob/master/images/load3.png?raw=true)
 
 ### Creating a Test Script
 
@@ -70,6 +70,6 @@ But, lets imagine now that you want to create your own load tests. How can you d
 
 Then you only need to create a test plan (you can follow any of the JMeter's [help material](http://jakarta.apache.org/jmeter/usermanual/index.html) to learn how). After creating your test plan, you will end up with a .jmx file like [the one used by our Hudson build](https://github.com/mpermar/tropo-load-test/blob/master/src/test/jmeter/tropo-load-test.jmx). Visually you can see how it looks like here:
 
-![JMeter](https://github.com/mpermar/rayo-load-tests/blob/master/images/load4.png?raw=true)
+![JMeter](https://github.com/rayo/rayo-load-tests/blob/master/images/load4.png?raw=true)
 
 I have also uploaded a video to Vimeo showing this process. [Check it out here](http://vimeo.com/26583835). The video is password protected.  the password is: *thisisozone*.
