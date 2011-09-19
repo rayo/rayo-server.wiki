@@ -159,11 +159,11 @@ Transfer Component
         answer-on-media='true'>
       <to>tel:+4159996565</to>
       <to>tel:+3059871234</to>
-      <ring voice='allison'>
+      <ringback voice='allison'>
         <audio src='http://acme.com/transfering.mp3'>
             Please wait while your call is being transfered.
         </audio>
-      </ring>
+      </ringback>
       <header name="x-skill" value="agent" />
       <header name="x-customer-id" value="8877" />
     </transfer>
