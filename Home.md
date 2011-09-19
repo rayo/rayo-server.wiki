@@ -10,7 +10,7 @@ For Everyone
 * [[Join API]]
 * [[Active Speaker]]
 * [[DTMF Command]]
-* [[Monitoring]]
+* [[Monitoring]] (JMX and REST/JSON)
 * [[Reporting and CDR]]
 * [[Rayo Server Dashboard]]
 * [[Rayo Debug Console]]
