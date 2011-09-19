@@ -14,4 +14,4 @@ Prism may run on OSX, Linux (RHEL/CentOS/Debian/Ubuntu) and Windows. Prism is av
 
 ## Checking the installation
 
-Check out [[Using the Ozone Interactive Shell]].
+After starting Prism, browse to http://PRISM_SERVER/rayo. You should view there the [[Rayo Server Dashboard]].
