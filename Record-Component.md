@@ -63,7 +63,10 @@ Events
   <presence to='16577@app.rayo.net/1' from='9f00061@call.rayo.net/fgh4590'>
     <complete xmlns='urn:xmpp:rayo:ext:1'>
       <success xmlns='urn:xmpp:rayo:record:complete:1'/>
-      <recording xmlns='urn:xmpp:rayo:record:complete:1' uri="file:/tmp/rayo7451601434771683422.mp3"/>
+      <recording xmlns='urn:xmpp:rayo:record:complete:1' 
+           uri="file:/tmp/rayo7451601434771683422.mp3"
+           duration="34000"
+           size="23450"/>
     </complete>
   </presence>
   
@@ -71,7 +74,10 @@ Events
   <presence to='16577@app.rayo.net/1' from='9f00061@call.rayo.net/fgh4590'>
     <complete xmlns='urn:xmpp:rayo:ext:1'>
       <stop xmlns='urn:xmpp:rayo:ext:complete:1' />
-      <recording xmlns='urn:xmpp:rayo:record:complete:1' uri="file:/tmp/rayo7451601434771683422.mp3"/>
+      <recording xmlns='urn:xmpp:rayo:record:complete:1' 
+           uri="file:/tmp/rayo7451601434771683422.mp3"
+           duration="34000"
+           size="23450"/>
     </complete>
   </presence>
   
