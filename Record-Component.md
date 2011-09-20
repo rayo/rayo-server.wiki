@@ -58,6 +58,12 @@ Commands
 Events
 ------
 
+The Record complete event signals the end of the recording. There is three attributes on each recording element:
+
+  - uri: URI of the resulting file
+  - duration: Length of the recording in milliseconds
+  - size: Size of the recording in bytes
+
 ```xml
   <!-- Recording completed successfully -->
   <presence to='16577@app.rayo.net/1' from='9f00061@call.rayo.net/fgh4590'>
