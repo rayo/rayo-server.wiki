@@ -147,12 +147,20 @@ The client will then begin to receive progress events as the call makes it's way
 ```xml
   <!-- Far end has accepted the call and is ringing (e.g. 180/Ringing) -->
   <presence to='16577@app.rayo.net/1' from='9f00061@call.rayo.net/1'>
-    <ringing xmlns='urn:xmpp:rayo:1' />
+    <ringing xmlns='urn:xmpp:rayo:1'>
+      <!-- SIP Headers -->
+      <header name="x-skill" value="agent" />
+      <header name="x-customer-id" value="8877" />
+    </ringing>
   </presence>
   
   <!-- The outgoing call has been answered (e.g. 200/OK) -->
   <presence to='16577@app.rayo.net/1' from='9f00061@call.rayo.net/1'>
-    <answered xmlns='urn:xmpp:rayo:1' />
+    <answered xmlns='urn:xmpp:rayo:1'>
+      <!-- SIP Headers -->
+      <header name="x-skill" value="agent" />
+      <header name="x-customer-id" value="8877" />
+    </answered>
   </presence>
 ```
 
