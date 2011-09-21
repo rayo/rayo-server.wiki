@@ -24,7 +24,7 @@ Just like calls, a mixer can host media components as well. Actually, all of the
 </iq>
 ```
 
-**Recording all participants in a single file**
+**Recording the mixed audio**
 
 ```xml
 <iq type='set' to='1234@mixer.rayo.net/1' from='16577@app.rayo.net/1'>
