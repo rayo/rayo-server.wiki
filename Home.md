@@ -31,3 +31,4 @@ For Developers
 In the works (EXPERIMENTAL)
 --------------
 * [[Clustering]]
+* [[Mixer API]]
