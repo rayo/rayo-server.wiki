@@ -1,4 +1,4 @@
-Mixers are used to connect multiple calls without explicitly using ```<join/>``` to link them all together:
+Mixers are used to connect multiple calls without explicitly using ```<join/>``` to link them together:
 
 ![Mixers vs Manual Join](http://rayo.org/images/spec/mixers-compare.png)
 
