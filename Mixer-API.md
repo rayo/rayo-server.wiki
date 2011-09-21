@@ -10,6 +10,27 @@ To join an active call to a mixer use the 'mixer-name' attribute of the ```<join
 
 The 'direction' attribute determines whether the caller can hear ('recv'), speak to ('send') or both hear and speak to ('duplex') other participants.
 
+#Components
+
+Just like calls, a mixer can host media components as well. Actually, all of the standard media components work with mixers! 
+
+**Playing audio to all participants**
+```xml
+<iq type='set' to='1234@mixer.rayo.net/1' from='16577@app.rayo.net/1'>
+  <output xmlns='urn:xmpp:rayo:output:1' >
+    You have 10 minutes left in the conference.
+  </output>
+</iq>
+```
+
+**Recording all participants in a single file**
+```xml
+<iq type='set' to='1234@mixer.rayo.net/1' from='16577@app.rayo.net/1'>
+  <record xmlns='urn:xmpp:rayo:record:1'/> 
+</iq>
+```
+
+
 #Mixer Events
 
 A Rayo Client can subscribe to a Mixer's events by sending directed presence to the mixer's JID:
