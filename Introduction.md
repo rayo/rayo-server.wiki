@@ -328,6 +328,3 @@ The only event required by all components is the `<complete xmlns='urn:xmpp:rayo
 ```
 
 
-Further Reading...
-=================
-Check out the [[Rayo Specification]] for a comprehensive listing of Rayo Messages
