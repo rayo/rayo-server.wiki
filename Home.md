@@ -3,7 +3,6 @@
 For Everyone
 ------------
 * [[Introduction]]
-* [[Rayo Specification]]
 * [[Output Component]]
 * [[Input Component]]
 * [[Record Component]]
