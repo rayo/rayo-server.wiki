@@ -64,13 +64,13 @@ Next, the developer binds an XMPP address with the application.
 When selecting “Finish”, the Rayo.net domain will initiate a presence subscription (http://xmpp.org/rfcs/rfc3921.html#sub) with the specified JID; in this case partycalls@acme.com.
 
 ```xml
-<presence from=”rayo.net” to=”partycalls@acme.com” type=”subscribe” />
+<presence from="rayo.net" to="partycalls@acme.com" type="subscribe" />
 ```
 
-If partycalls@acme.com is online it will receive the subscription request and complete the subscription by replying with “subscribed”.
+If partycalls@acme.com is online it will receive the subscription request and complete the subscription by replying with "subscribed".
 
 ```xml
-<presence from=”partycalls@acme.com/1” to=”rayo.net” type=”subscribed” />
+<presence from="partycalls@acme.com/1" to="rayo.net" type="subscribed" />
 ```
 
 At this point the presence subscription is complete and the Rayo.net domain will be notified whenever a client for the “Party Line” application comes online and will distribute incoming call offers evenly across all available resources.
