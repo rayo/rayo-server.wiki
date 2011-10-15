@@ -86,7 +86,7 @@ A call can also be rejected. Rejections can include an optional rejection reason
     <reject xmlns='urn:xmpp:rayo:1'>
       <error />
       <!-- Sample Headers (optional) -->
-      <header name="x-error-detail" value="soem descriptive error message" />
+      <header name="x-error-detail" value="some descriptive error message" />
     </reject>
   </iq>
 ```
