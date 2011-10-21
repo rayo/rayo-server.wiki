@@ -83,3 +83,45 @@ Fires when a participant stops speaking
   <stopped-speaking call-id='abh7091' />
 </presence>
 ```
+
+#Chat with Martin
+
+Martín Pérez 11:06 AM how do I create a mixer?
+
+Jose de Castro 11:06 AM you don't. that's the beauty. you just join a call to a mixer by name
+11:06 AM it will "exist" on demand
+
+Martín Pérez 11:07 AM right I remember the discussion
+
+Jose de Castro 11:07 AM
+<iq to='abc123@calls.rayo.org'>
+  <join mixer-name='1234' direction='duplex' />
+</iq>
+
+Martín Pérez 11:07 AM ok got it
+
+Jose de Castro 11:07 AM for most applications, this will be enough
+11:08 AM they can join calls to a mixer and now the calls can near eachother
+11:08 AM when they're done, you simply unjoin them 11:08 AM 
+so that's mixer api phase 1
+
+---------------------------
+
+11:08 AM phase 2 
+11:09 AM rayo clients should be able to send command to a mixer's jid
+11:09 AM <input>, <output>, etc
+11:09 AM these components operate on the MIXED DOWN audio
+11:09 AM and outputs to all participants
+11:10 AM so i can send an <output> to 1234@mixers.rayo.org and everyone joined to that mixer will hear it
+11:10 AM that's phase 2
+11:10 AM
+
+---------------------
+
+11:10 AM phase 3
+11:10 AM rayo clients should be able to subscribe to mixer events
+11:10 AM this is done by sending a directed presence to the mixer's jid
+11:11 AM <presence to='1234@mixers.rayo.org' />
+11:11 AM this creates the subscription
+11:12 AM now the client will begin to receive events for that mixer such as <joined call-id='abc123' /> or <speaking call-id='abc123' />
+11:12 AM note that the event contain the call (i.e. participant) that triggered the event
