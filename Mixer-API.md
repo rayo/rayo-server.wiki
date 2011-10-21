@@ -5,7 +5,7 @@ Mixers are used to connect multiple calls without explicitly using ```<join/>```
 To join an active call to a mixer use the 'mixer-name' attribute of the ```<join/>``` command:
 
 ```xml
-<iq type='set' to='ab0mr6@calls.rayo.org' from='16577@app.rayo.net/1'>
+<iq type='set' to='ab0mr6@calls.rayo.org' from='16577@app.rayo.net'>
    <join mixer-name='1234' direction='duplex' mode='direct' />
 </iq>
 ```
@@ -19,7 +19,7 @@ Just like calls, a mixer can host media components as well. Actually, all of the
 **Playing audio to all participants**
 
 ```xml
-<iq type='set' to='1234@mixer.rayo.net/1' from='16577@app.rayo.net/1'>
+<iq type='set' to='1234@mixer.rayo.net' from='16577@app.rayo.net'>
   <output xmlns='urn:xmpp:rayo:output:1' >
     You have 10 minutes left in the conference.
   </output>
@@ -29,7 +29,7 @@ Just like calls, a mixer can host media components as well. Actually, all of the
 **Recording the mixed audio**
 
 ```xml
-<iq type='set' to='1234@mixer.rayo.net/1' from='16577@app.rayo.net/1'>
+<iq type='set' to='1234@mixer.rayo.net' from='16577@app.rayo.net'>
   <record xmlns='urn:xmpp:rayo:record:1'/> 
 </iq>
 ```
@@ -53,7 +53,7 @@ A presence of 'unavailable' stops the flow of events to that client:
 Indicates that a participant has joined the mixer
 
 ```xml
-<presence to='16577@app.rayo.net/1' from='1234@mixer.rayo.org'>
+<presence to='16577@app.rayo.net' from='1234@mixer.rayo.org'>
   <joined call-id='abh7091' />
 </presence>
 ```
@@ -61,7 +61,7 @@ Indicates that a participant has joined the mixer
 Indicates that a participant has unjoined the mixer
 
 ```xml
-<presence to='16577@app.rayo.net/1' from='1234@mixer.rayo.org'>
+<presence to='16577@app.rayo.net' from='1234@mixer.rayo.org'>
   <unjoined call-id='abh7091' />
 </presence>
 ```
@@ -71,7 +71,7 @@ Indicates that a participant has unjoined the mixer
 Fires when a participant starts speaking
 
 ```xml
-<presence to='16577@app.rayo.net/1' from='1234@mixer.rayo.org'>
+<presence to='16577@app.rayo.net' from='1234@mixer.rayo.org'>
   <started-speaking call-id='abh7091' />
 </presence >
 ```
@@ -79,7 +79,7 @@ Fires when a participant starts speaking
 Fires when a participant stops speaking
 
 ```xml
-<presence to='16577@app.rayo.net/1' from='1234@mixer.rayo.org'>
+<presence to='16577@app.rayo.net' from='1234@mixer.rayo.org'>
   <stopped-speaking call-id='abh7091' />
 </presence>
 ```
