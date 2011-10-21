@@ -127,3 +127,13 @@ so that's mixer api phase 1
 11:12 AM now the client will begin to receive events for that mixer such as <joined call-id='abc123' /> or <speaking call-id='abc123' />
 11:12 AM note that the event contain the call (i.e. participant) that triggered the event
 ```
+
+#Components
+- Make sure we suport DIRECT join for mixers
+- Upgrading a DIRECT join to BARDIGED seems strange
+- Join the same call again replaces the exiting join irrespective of strategy
+- When sending a join command to a mixer
+   - If joining a call then the gateway should invert the join and send the join command to the call instead of the mixer
+   - If joining a mixer then the command should go to the mixer and the two mixers' audio should now be joined together (may not be supported in moho)
+- Consider moving call control  stuff into a 'calls' namespace instead of root rayo namespace
+- Consider adding <unjoin-all/> command to the mixer which will unjoin all call and other mixers from it
