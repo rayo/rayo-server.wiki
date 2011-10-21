@@ -5,7 +5,9 @@ Mixers are used to connect multiple calls without explicitly using ```<join/>```
 To join an active call to a mixer use the 'mixer-name' attribute of the ```<join/>``` command:
 
 ```xml
-<join mixer-name='1234' direction='duplex' />
+<iq type='set' to='ab0mr6@calls.rayo.org' from='16577@app.rayo.net/1'>
+   <join mixer-name='1234' direction='duplex' />
+</iq>
 ```
 
 The 'direction' attribute determines whether the caller can hear ('recv'), speak to ('send') or both hear and speak to ('duplex') other participants.
@@ -51,13 +53,17 @@ A presence of 'unavailable' stops the flow of events to that client:
 Indicates that a participant has joined the mixer
 
 ```xml
-<joined call-id='abh7091' />
+<presence to='16577@app.rayo.net/1' from='1234@mixer.rayo.org'>
+  <joined call-id='abh7091' />
+</presence>
 ```
 
 Indicates that a participant has unjoined the mixer
 
 ```xml
-<unjoined call-id='abh7091' />
+<presence to='16577@app.rayo.net/1' from='1234@mixer.rayo.org'>
+  <unjoined call-id='abh7091' />
+</presence>
 ```
 
 **Active Speaker Notifications**
@@ -65,11 +71,15 @@ Indicates that a participant has unjoined the mixer
 Fires when a participant starts speaking
 
 ```xml
-<started-speaking call-id='abh7091' />
+<presence to='16577@app.rayo.net/1' from='1234@mixer.rayo.org'>
+  <started-speaking call-id='abh7091' />
+</presence >
 ```
 
 Fires when a participant stops speaking
 
 ```xml
-<stopped-speaking call-id='abh7091' />
+<presence to='16577@app.rayo.net/1' from='1234@mixer.rayo.org'>
+  <stopped-speaking call-id='abh7091' />
+</presence>
 ```
