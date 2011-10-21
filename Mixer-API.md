@@ -6,7 +6,7 @@ To join an active call to a mixer use the 'mixer-name' attribute of the ```<join
 
 ```xml
 <iq type='set' to='ab0mr6@calls.rayo.org' from='16577@app.rayo.net/1'>
-   <join mixer-name='1234' direction='duplex' />
+   <join mixer-name='1234' direction='duplex' mode='direct' />
 </iq>
 ```
 
