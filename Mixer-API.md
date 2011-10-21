@@ -86,6 +86,7 @@ Fires when a participant stops speaking
 
 #Chat with Martin
 
+```
 Martín Pérez 11:06 AM how do I create a mixer?
 
 Jose de Castro 11:06 AM you don't. that's the beauty. you just join a call to a mixer by name
@@ -125,3 +126,4 @@ so that's mixer api phase 1
 11:11 AM this creates the subscription
 11:12 AM now the client will begin to receive events for that mixer such as <joined call-id='abc123' /> or <speaking call-id='abc123' />
 11:12 AM note that the event contain the call (i.e. participant) that triggered the event
+```
