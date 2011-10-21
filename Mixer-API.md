@@ -136,4 +136,4 @@ so that's mixer api phase 1
    - If joining a call then the gateway should invert the join and send the join command to the call instead of the mixer
    - If joining a mixer then the command should go to the mixer and the two mixers' audio should now be joined together (may not be supported in moho)
 - Consider moving call control  stuff into a 'calls' namespace instead of root rayo namespace
-- Consider adding <unjoin-all/> command to the mixer which will unjoin all call and other mixers from it
+- Consider adding ```<unjoin-all/>``` command to the mixer which will unjoin all call and other mixers from it
