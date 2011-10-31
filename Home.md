@@ -26,6 +26,7 @@ For Developers
 * [[Creating and Running Load Tests]]
 * [[Message Interceptors]]
 * [[Forwarding events to your XMPP domain ( JID Lookup Service )]]
+* [[Single Node and Cluster configuration reference]]
 
 In the works (EXPERIMENTAL)
 --------------
