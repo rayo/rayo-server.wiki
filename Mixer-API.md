@@ -2,12 +2,6 @@ Mixers are used to connect multiple calls without explicitly using ```<join/>```
 
 ![Mixers vs Manual Join](http://rayo.org/images/spec/mixers-compare.png)
 
-There are three facets to the Rayo Mixer API
-
-* Joining/Unjoining Participants
-* Mixer Components (Input, Output, Record, Join)
-* Event Subscriptions
-
 #Joining a Mixer
 Rayo Clients can join a call to a Mixer by sending a specialized ```<join/>``` command to the call's JID:
 
