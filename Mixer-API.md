@@ -2,17 +2,46 @@ Mixers are used to connect multiple calls without explicitly using ```<join/>```
 
 ![Mixers vs Manual Join](http://rayo.org/images/spec/mixers-compare.png)
 
-To join an active call to a mixer use the 'mixer-name' attribute of the ```<join/>``` command:
+There are three facets to the Rayo Mixer API
+- Joining/Unjoining Participants
+- Mixer Components (Input, Output, Record, Join)
+- Event Subscriptions
+
+#Joining a Mixer
+Rayo Clients can join a call to a Mixer by sending a specialized ```<join/>``` command to the call's JID:
 
 ```xml
 <iq type='set' to='ab0mr6@calls.rayo.org' from='16577@app.rayo.net'>
-   <join mixer-name='1234' direction='duplex' mode='direct' />
+   <join mixer-name='1234' />
 </iq>
 ```
 
-The 'direction' attribute determines whether the caller can hear ('recv'), speak to ('send') or both hear and speak to ('duplex') other participants.
+In the example above the Rayo Client is requesting to join call ‘ab0mr6’ with a mixer with the name ‘1234’. This operation follows the same rules as a typical Rayo Join Command in that the join is performed synchronously and the <iq/> result indicates the success or failure of the join. Upon a successful join, an additional <joined /> event is sent to the client indicating that the call was joined to the mixer.
 
-#Components
+```xml
+<presence to='16577@app.rayo.net' from='ab0mr6@calls.rayo.org'>
+  <joined mixer-name='1234' />
+</presence>
+```
+
+# Unjoining a Mixer
+Calls are unjoind from a Mixer by sending an ```<unjoin/>`` command to the participant's (e.g. call's) JID. 
+
+```xml
+<iq type='set' to='ab0mr6@calls.rayo.org' from='16577@app.rayo.net'>
+  <join mixer-name='1234' />
+</iq>
+```
+
+When a call is unjoined from a mixer, an ```<unjoined/>``` event is sent to notify the Rayo Client.
+
+```xml
+<presence to='16577@app.rayo.net' from='ab0mr6@calls.rayo.org'>
+   <unjoined mixer-name='1234' />
+</presence>
+```
+
+#Mixer Components
 
 Just like calls, a mixer can host media components as well. Actually, all of the standard media components work with mixers! 
 
