@@ -150,7 +150,7 @@ JMX URL: `com.rayo:Type=Cdrs`
 
 Attributes exposed:
 
-- **Active CDRs**: List all active CDRs in the system.
+- **ActiveCDRs**: List all active CDRs in the system.
 
 Depending on the CDR storage strategies that you are using (See [[CDR Support]]), you may also have access to extra Mbeans:
 
