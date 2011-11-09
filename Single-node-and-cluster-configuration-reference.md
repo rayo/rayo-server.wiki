@@ -60,8 +60,7 @@ On each Rayo Node you need to pay attention to these files:
     <tr>
         <td>rayo-routing.properties</td>
         <td>WEB-INF/classes</td>
-        <td><p>Defines routing rules for XMPP messages as specified in the Rayo Single Server section. In a clustered scenario you will only have a single rule routing every message to one of the gateways.</p>
-<p>Example: .*=rayo-gateway1-internal.voxeolabs.net</p></td>
+        <td><p>Not used. A rayo node always forwards its messages to the rayo gateway.</p></td>
     </tr>
 </table>
 
