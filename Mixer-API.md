@@ -24,7 +24,7 @@ Calls are unjoind from a Mixer by sending an ```<unjoin/>`` command to the parti
 
 ```xml
 <iq type='set' to='ab0mr6@calls.rayo.org' from='16577@app.rayo.org'>
-  <join mixer-name='1234' />
+  <unjoin mixer-name='1234' />
 </iq>
 ```
 
