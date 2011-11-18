@@ -7,7 +7,7 @@ So why another protocol? While call and media control protocols are nothing new,
 Key Features
 ------------
 
-* **Call Control:** Incoming calls are "offered" to clients at which point they can be answered, rejected, redirected to another destination, etc. Evey attempt is made to be shield the  Rayo client from the low level telephony protocol (e.g. SIP, Jingle, PSTN, etc.)
+* **Call Control:** Incoming calls are &quot;offered&quot; to clients at which point they can be answered, rejected, redirected to another destination, etc. Every attempt is made to be shield the  Rayo client from the low level telephony protocol (e.g. SIP, Jingle, PSTN, etc.)
 * **Audio File Playback:** A compatible Rayo server will fetch a file from a a specified URL and play the containing audio to the caller.
 * **Speech Synthesis / TTS:** In cases where dynamic data must be spoken, a Speech Synthesis engine many be used to play computer generated speech to the caller.
 * **DTMF / Touch-tone Events:** Rayo surfaces real-time event when the caller presses keys on their touch-tone keypad.
@@ -64,267 +64,267 @@ Next, the developer binds an XMPP address with the application.
 When selecting “Finish”, the Rayo.net domain will initiate a presence subscription (http://xmpp.org/rfcs/rfc3921.html#sub) with the specified JID; in this case partycalls@acme.com.
 
 ```xml
-<presence from="rayo.net" to="partycalls@acme.com" type="subscribe" />
+&lt;presence from=&quot;rayo.net&quot; to=&quot;partycalls@acme.com&quot; type=&quot;subscribe&quot; /&gt;
 ```
 
-If partycalls@acme.com is online it will receive the subscription request and complete the subscription by replying with "subscribed".
+If partycalls@acme.com is online it will receive the subscription request and complete the subscription by replying with &quot;subscribed&quot;.
 
 ```xml
-<presence from="partycalls@acme.com/1" to="rayo.net" type="subscribed" />
+&lt;presence from=&quot;partycalls@acme.com/1&quot; to=&quot;rayo.net&quot; type=&quot;subscribed&quot; /&gt;
 ```
 
 At this point the presence subscription is complete and the Rayo.net domain will be notified whenever a client for the “Party Line” application comes online and will distribute incoming call offers evenly across all available resources.
 
 Calls
 =====
-The Rayo protocol primarily deals with calls. Inbound calls originate from the PSTN or via SIP and are offered to Rayo clients via XMPP using a Jabber Identifier (JID). Each call is in turn represented by it's own unique JID allowing a two way conversation between the Rayo client and the server that's handling the call signaling and media.
+The Rayo protocol primarily deals with calls. Inbound calls originate from the PSTN or via SIP and are offered to Rayo clients via XMPP using a Jabber Identifier (JID). Each call is in turn represented by it&#39;s own unique JID allowing a two way conversation between the Rayo client and the server that&#39;s handling the call signaling and media.
 
 JID Format
 ----------
 
 The JID follows a specific format.  In XMPP the JID is constructed as
 ```
-  <node>@<domain>/<resource>
+  &lt;node&gt;@&lt;domain&gt;/&lt;resource&gt;
 ```
 
-For Rayo, the `<node>` portion of the JID always represents the call ID.  The `<resource>`, when present, represents the affected command ID.
+For Rayo, the `&lt;node&gt;` portion of the JID always represents the call ID.  The `&lt;resource&gt;`, when present, represents the affected command ID.
 
 Incoming Calls
 --------------
 
 ```xml
-  <!-- Message comes from the Call's JID -->
-  <presence to='16577@app.rayo.net/1' from='9f00061@call.rayo.net/1'>
-    <offer xmlns='urn:xmpp:rayo:1'
-        to='tel:+18003211212'
-        from='tel:+13058881212'>
-      <!-- Signaling (e.g. SIP) Headers -->
-      <header name='Via' value='192.168.0.1' />
-      <header name='Contact' value='192.168.0.1' />
-    </offer>
-  </presence>
+  &lt;!-- Message comes from the Call&#39;s JID --&gt;
+  &lt;presence to=&#39;16577@app.rayo.net/1&#39; from=&#39;9f00061@call.rayo.net/1&#39;&gt;
+    &lt;offer xmlns=&#39;urn:xmpp:rayo:1&#39;
+        to=&#39;tel:+18003211212&#39;
+        from=&#39;tel:+13058881212&#39;&gt;
+      &lt;!-- Signaling (e.g. SIP) Headers --&gt;
+      &lt;header name=&#39;Via&#39; value=&#39;192.168.0.1&#39; /&gt;
+      &lt;header name=&#39;Contact&#39; value=&#39;192.168.0.1&#39; /&gt;
+    &lt;/offer&gt;
+  &lt;/presence&gt;
 ```
 
 The Rayo client can now control the call by using one of the following commands.
 
 ```xml
-  <!-- Accept (e.g. SIP 180/Ringing). Only applies to incoming calls. -->
-  <iq type='set' to='9f00061@call.rayo.net/1' from='16577@app.rayo.net/1'>
-    <accept xmlns='urn:xmpp:rayo:1'>
-      <!-- Sample Headers (optional) -->
-      <header name="x-skill" value="agent" />
-      <header name="x-customer-id" value="8877" />
-    </accept>
-  </iq>
+  &lt;!-- Accept (e.g. SIP 180/Ringing). Only applies to incoming calls. --&gt;
+  &lt;iq type=&#39;set&#39; to=&#39;9f00061@call.rayo.net/1&#39; from=&#39;16577@app.rayo.net/1&#39;&gt;
+    &lt;accept xmlns=&#39;urn:xmpp:rayo:1&#39;&gt;
+      &lt;!-- Sample Headers (optional) --&gt;
+      &lt;header name=&quot;x-skill&quot; value=&quot;agent&quot; /&gt;
+      &lt;header name=&quot;x-customer-id&quot; value=&quot;8877&quot; /&gt;
+    &lt;/accept&gt;
+  &lt;/iq&gt;
 
-  <!-- Answer (e.g. SIP 200/OK). Only applies to incoming calls. -->
-  <iq type='set' to='9f00061@call.rayo.net/1' from='16577@app.rayo.net/1'>
-    <answer xmlns='urn:xmpp:rayo:1'>    
-      <!-- Sample Headers (optional) -->
-      <header name="x-skill" value="agent" />
-      <header name="x-customer-id" value="8877" />
-    </answer>
-  </iq>
+  &lt;!-- Answer (e.g. SIP 200/OK). Only applies to incoming calls. --&gt;
+  &lt;iq type=&#39;set&#39; to=&#39;9f00061@call.rayo.net/1&#39; from=&#39;16577@app.rayo.net/1&#39;&gt;
+    &lt;answer xmlns=&#39;urn:xmpp:rayo:1&#39;&gt;    
+      &lt;!-- Sample Headers (optional) --&gt;
+      &lt;header name=&quot;x-skill&quot; value=&quot;agent&quot; /&gt;
+      &lt;header name=&quot;x-customer-id&quot; value=&quot;8877&quot; /&gt;
+    &lt;/answer&gt;
+  &lt;/iq&gt;
 
-  <!-- Redirect (e.g. SIP 302/Redirect). Only applies to incoming calls. -->
-  <iq type='set' to='9f00061@call.rayo.net/1' from='16577@app.rayo.net/1'>
-    <redirect to='tel:+14152226789' xmlns='urn:xmpp:rayo:1'>    
-      <!-- Sample Headers (optional) -->
-      <header name="x-skill" value="agent" />
-      <header name="x-customer-id" value="8877" />
-    </redirect>
-  </iq>
+  &lt;!-- Redirect (e.g. SIP 302/Redirect). Only applies to incoming calls. --&gt;
+  &lt;iq type=&#39;set&#39; to=&#39;9f00061@call.rayo.net/1&#39; from=&#39;16577@app.rayo.net/1&#39;&gt;
+    &lt;redirect to=&#39;tel:+14152226789&#39; xmlns=&#39;urn:xmpp:rayo:1&#39;&gt;    
+      &lt;!-- Sample Headers (optional) --&gt;
+      &lt;header name=&quot;x-skill&quot; value=&quot;agent&quot; /&gt;
+      &lt;header name=&quot;x-customer-id&quot; value=&quot;8877&quot; /&gt;
+    &lt;/redirect&gt;
+  &lt;/iq&gt;
 ```
 
 A call can also be rejected. Rejections can include an optional rejection reason. Rejection reasons are one of
-`<busy/>`, `<decline/>` or `<error/>`. If not specified, `<decline/>` is used as the default reason.
+`&lt;busy/&gt;`, `&lt;decline/&gt;` or `&lt;error/&gt;`. If not specified, `&lt;decline/&gt;` is used as the default reason.
 
 ```xml
-  <!-- Decline  (.g. SIP 603/Decline). Only applies to incoming calls. -->
-  <iq type='set' to='9f00061@call.rayo.net/1' from='16577@app.rayo.net/1'>
-    <reject xmlns='urn:xmpp:rayo:1'>
-      <decline />
-      <!-- Sample Headers (optional) -->
-      <header name="x-reason-internal" value="bad-skill" />
-    </reject>
-  </iq>
+  &lt;!-- Decline  (.g. SIP 603/Decline). Only applies to incoming calls. --&gt;
+  &lt;iq type=&#39;set&#39; to=&#39;9f00061@call.rayo.net/1&#39; from=&#39;16577@app.rayo.net/1&#39;&gt;
+    &lt;reject xmlns=&#39;urn:xmpp:rayo:1&#39;&gt;
+      &lt;decline /&gt;
+      &lt;!-- Sample Headers (optional) --&gt;
+      &lt;header name=&quot;x-reason-internal&quot; value=&quot;bad-skill&quot; /&gt;
+    &lt;/reject&gt;
+  &lt;/iq&gt;
 
-  <!-- Busy  (.g. SIP 486/Busy). Only applies to incoming calls. -->
-  <iq type='set' to='9f00061@call.rayo.net/1' from='16577@app.rayo.net/1'>
-    <reject xmlns='urn:xmpp:rayo:1'>
-      <busy />
-      <!-- Sample Headers (optional) -->
-      <header name="x-busy-detail" value="out of licenses" />
-    </reject>
-  </iq>
+  &lt;!-- Busy  (.g. SIP 486/Busy). Only applies to incoming calls. --&gt;
+  &lt;iq type=&#39;set&#39; to=&#39;9f00061@call.rayo.net/1&#39; from=&#39;16577@app.rayo.net/1&#39;&gt;
+    &lt;reject xmlns=&#39;urn:xmpp:rayo:1&#39;&gt;
+      &lt;busy /&gt;
+      &lt;!-- Sample Headers (optional) --&gt;
+      &lt;header name=&quot;x-busy-detail&quot; value=&quot;out of licenses&quot; /&gt;
+    &lt;/reject&gt;
+  &lt;/iq&gt;
 
-  <!-- Error  (.g. SIP 500/Internal Server Error). Only applies to incoming calls. -->
-  <iq type='set' to='9f00061@call.rayo.net/1' from='16577@app.rayo.net/1'>
-    <reject xmlns='urn:xmpp:rayo:1'>
-      <error />
-      <!-- Sample Headers (optional) -->
-      <header name="x-error-detail" value="soem descriptive error message" />
-    </reject>
-  </iq>
+  &lt;!-- Error  (.g. SIP 500/Internal Server Error). Only applies to incoming calls. --&gt;
+  &lt;iq type=&#39;set&#39; to=&#39;9f00061@call.rayo.net/1&#39; from=&#39;16577@app.rayo.net/1&#39;&gt;
+    &lt;reject xmlns=&#39;urn:xmpp:rayo:1&#39;&gt;
+      &lt;error /&gt;
+      &lt;!-- Sample Headers (optional) --&gt;
+      &lt;header name=&quot;x-error-detail&quot; value=&quot;soem descriptive error message&quot; /&gt;
+    &lt;/reject&gt;
+  &lt;/iq&gt;
 ```
   
 Outbound Calls
 --------------
-Rayo clients can initiate outbound calls using the `<dial />` command.
+Rayo clients can initiate outbound calls using the `&lt;dial /&gt;` command.
 
 ```xml
-  <!-- Handled by the domain controller which picks a random Rayo Server -->
-  <iq type='set' to='call.rayo.net' from='16577@app.rayo.net/1'>
-     <dial to='tel:+13055195825' from='tel:+14152226789' xmlns='urn:xmpp:rayo:1'>
-        <header name="x-skill" value="agent" />
-        <header name="x-customer-id" value="8877" />
-     </dial>
-  </iq>
+  &lt;!-- Handled by the domain controller which picks a random Rayo Server --&gt;
+  &lt;iq type=&#39;set&#39; to=&#39;call.rayo.net&#39; from=&#39;16577@app.rayo.net/1&#39;&gt;
+     &lt;dial to=&#39;tel:+13055195825&#39; from=&#39;tel:+14152226789&#39; xmlns=&#39;urn:xmpp:rayo:1&#39;&gt;
+        &lt;header name=&quot;x-skill&quot; value=&quot;agent&quot; /&gt;
+        &lt;header name=&quot;x-customer-id&quot; value=&quot;8877&quot; /&gt;
+     &lt;/dial&gt;
+  &lt;/iq&gt;
   
-  <iq type='result' to='16577@app.rayo.net/1' from='call.rayo.net'>
-     <!-- The Call's ID -->
-     <ref id='9f00061' />
-  </iq>
+  &lt;iq type=&#39;result&#39; to=&#39;16577@app.rayo.net/1&#39; from=&#39;call.rayo.net&#39;&gt;
+     &lt;!-- The Call&#39;s ID --&gt;
+     &lt;ref id=&#39;9f00061&#39; /&gt;
+  &lt;/iq&gt;
 ```
 
-The client will then begin to receive progress events as the call makes it's way through the network.
+The client will then begin to receive progress events as the call makes it&#39;s way through the network.
 
 ```xml
-  <!-- Far end has accepted the call and is ringing (e.g. 180/Ringing) -->
-  <presence to='16577@app.rayo.net/1' from='9f00061@call.rayo.net/1'>
-    <ringing xmlns='urn:xmpp:rayo:1' />
-  </presence>
+  &lt;!-- Far end has accepted the call and is ringing (e.g. 180/Ringing) --&gt;
+  &lt;presence to=&#39;16577@app.rayo.net/1&#39; from=&#39;9f00061@call.rayo.net/1&#39;&gt;
+    &lt;ringing xmlns=&#39;urn:xmpp:rayo:1&#39; /&gt;
+  &lt;/presence&gt;
   
-  <!-- The outgoing call has been answered (e.g. 200/OK) -->
-  <presence to='16577@app.rayo.net/1' from='9f00061@call.rayo.net/1'>
-    <answered xmlns='urn:xmpp:rayo:1' />
-  </presence>
+  &lt;!-- The outgoing call has been answered (e.g. 200/OK) --&gt;
+  &lt;presence to=&#39;16577@app.rayo.net/1&#39; from=&#39;9f00061@call.rayo.net/1&#39;&gt;
+    &lt;answered xmlns=&#39;urn:xmpp:rayo:1&#39; /&gt;
+  &lt;/presence&gt;
 ```
 
-If for some reason the call is not accepted by the far end, the Rayo client will receive an `<end/>` event indicating the reason for the failure. 
+If for some reason the call is not accepted by the far end, the Rayo client will receive an `&lt;end/&gt;` event indicating the reason for the failure. 
 
 ```xml
-  <!-- Dial destination did not answer within the timeout period -->
-  <presence to='16577@app.rayo.net/1' from='9f00061@call.rayo.net/1'>
-    <end xmlns='urn:xmpp:rayo:1'>    
-      <timeout />
-    </end>
-  </presence>
+  &lt;!-- Dial destination did not answer within the timeout period --&gt;
+  &lt;presence to=&#39;16577@app.rayo.net/1&#39; from=&#39;9f00061@call.rayo.net/1&#39;&gt;
+    &lt;end xmlns=&#39;urn:xmpp:rayo:1&#39;&gt;    
+      &lt;timeout /&gt;
+    &lt;/end&gt;
+  &lt;/presence&gt;
   
-  <!-- Dial destination is busy and annot answer the call -->
-  <presence to='16577@app.rayo.net/1' from='9f00061@call.rayo.net/1'>
-    <end xmlns='urn:xmpp:rayo:1'>    
-      <busy />
-    </end>
-  </presence>
+  &lt;!-- Dial destination is busy and annot answer the call --&gt;
+  &lt;presence to=&#39;16577@app.rayo.net/1&#39; from=&#39;9f00061@call.rayo.net/1&#39;&gt;
+    &lt;end xmlns=&#39;urn:xmpp:rayo:1&#39;&gt;    
+      &lt;busy /&gt;
+    &lt;/end&gt;
+  &lt;/presence&gt;
 
-  <!-- Dial destination rejected the call -->
-  <presence to='16577@app.rayo.net/1' from='9f00061@call.rayo.net/1'>
-    <end xmlns='urn:xmpp:rayo:1'>    
-      <reject />
-    </end>
-  </presence>
+  &lt;!-- Dial destination rejected the call --&gt;
+  &lt;presence to=&#39;16577@app.rayo.net/1&#39; from=&#39;9f00061@call.rayo.net/1&#39;&gt;
+    &lt;end xmlns=&#39;urn:xmpp:rayo:1&#39;&gt;    
+      &lt;reject /&gt;
+    &lt;/end&gt;
+  &lt;/presence&gt;
 
-  <!-- Rayo encountered a system error while dialing -->
-  <presence to='16577@app.rayo.net/1' from='9f00061@call.rayo.net/1'>
-    <end xmlns='urn:xmpp:rayo:1'>    
-      <error>Lucy, you got some 'splainin to do</error>
-    </end>
-  </presence>
+  &lt;!-- Rayo encountered a system error while dialing --&gt;
+  &lt;presence to=&#39;16577@app.rayo.net/1&#39; from=&#39;9f00061@call.rayo.net/1&#39;&gt;
+    &lt;end xmlns=&#39;urn:xmpp:rayo:1&#39;&gt;    
+      &lt;error&gt;Lucy, you got some &#39;splainin to do&lt;/error&gt;
+    &lt;/end&gt;
+  &lt;/presence&gt;
 ```
 
-Note: A Rayo `<end/>` indicates that the call has been disconnected and that no more events are possible for this call. Therefore, the `<end/>` event is a perfect point for clients to clean up resources related to the controlling of the call.
+Note: A Rayo `&lt;end/&gt;` indicates that the call has been disconnected and that no more events are possible for this call. Therefore, the `&lt;end/&gt;` event is a perfect point for clients to clean up resources related to the controlling of the call.
 
 Handling caller hangup
 ----------------------
-If the caller hangs up the call Rayo will produce an `<end/>` event with a `<hangup/>` reason like so:
+If the caller hangs up the call Rayo will produce an `&lt;end/&gt;` event with a `&lt;hangup/&gt;` reason like so:
 
 ```xml
-<presence to='16577@app.rayo.net/1' from='9f00061@call.rayo.net/1'>
-  <end xmlns='urn:xmpp:rayo:1'>    
-    <hangup/>
-  </end>
-</presence>
+&lt;presence to=&#39;16577@app.rayo.net/1&#39; from=&#39;9f00061@call.rayo.net/1&#39;&gt;
+  &lt;end xmlns=&#39;urn:xmpp:rayo:1&#39;&gt;    
+    &lt;hangup/&gt;
+  &lt;/end&gt;
+&lt;/presence&gt;
 ```
 
-Note: A Rayo `<end/>` indicates that the call has been disconnected and that no more events are possible for this call. Therefore, the `<end/>` event is a perfect point for clients to clean up resources related to the controlling of the call.
+Note: A Rayo `&lt;end/&gt;` indicates that the call has been disconnected and that no more events are possible for this call. Therefore, the `&lt;end/&gt;` event is a perfect point for clients to clean up resources related to the controlling of the call.
 
 Forcing a call to end
 ---------------------
-Rayo client can force a call to end by sending a `<hangup/>` command to the call's JID.
+Rayo client can force a call to end by sending a `&lt;hangup/&gt;` command to the call&#39;s JID.
 
 ```xml
-<iq type='set' to='9f00061@call.rayo.net/1' from='16577@app.rayo.net/1'>
-  <hangup xmlns='urn:xmpp:rayo:1'>    
-    <!-- Sample Headers (optional) -->
-    <header name="x-reason-internal" value="bad-skill" />
-  </hangup>
-</iq>
+&lt;iq type=&#39;set&#39; to=&#39;9f00061@call.rayo.net/1&#39; from=&#39;16577@app.rayo.net/1&#39;&gt;
+  &lt;hangup xmlns=&#39;urn:xmpp:rayo:1&#39;&gt;    
+    &lt;!-- Sample Headers (optional) --&gt;
+    &lt;header name=&quot;x-reason-internal&quot; value=&quot;bad-skill&quot; /&gt;
+  &lt;/hangup&gt;
+&lt;/iq&gt;
 ```
 
-NOTE: The client will still receive an `<end/>` event indicating that that call has been disconnected and that no further events or commands are possible.
+NOTE: The client will still receive an `&lt;end/&gt;` event indicating that that call has been disconnected and that no further events or commands are possible.
 
 
 Components
 ==========
 Components extend the Rayo protocol by providing additional media and call control functionality.
 
-Components are started by sending a specialized command to the Rayo server. This example shows the use of the `<say xmlns='urn:xmpp:tropo:say:1'/>` component. Don't worry about the specifics of the `<say/>` element for now. We'll discuss each component in detail in the folowing chapters. The key point here is that a component request is being sent to the call's JID.
+Components are started by sending a specialized command to the Rayo server. This example shows the use of the `&lt;say xmlns=&#39;urn:xmpp:tropo:say:1&#39;/&gt;` component. Don&#39;t worry about the specifics of the `&lt;say/&gt;` element for now. We&#39;ll discuss each component in detail in the folowing chapters. The key point here is that a component request is being sent to the call&#39;s JID.
 
 NOTE: You can easily spot a component request because the namespace will be in the format urn:xmpp:rayo:COMPONENT_NAME:1
 
 ```xml
-  <iq type='set' to='9f00061@call.rayo.net/1' from='16577@app.rayo.net/1'>
-    <say xmlns='urn:xmpp:tropo:say:1' 
-      voice='allison'>
-      <audio url='http://acme.com/greeting.mp3'>
+  &lt;iq type=&#39;set&#39; to=&#39;9f00061@call.rayo.net/1&#39; from=&#39;16577@app.rayo.net/1&#39;&gt;
+    &lt;say xmlns=&#39;urn:xmpp:tropo:say:1&#39; 
+      voice=&#39;allison&#39;&gt;
+      &lt;audio url=&#39;http://acme.com/greeting.mp3&#39;&gt;
           Thanks for calling ACME company
-      </audio>
-      <audio url='http://acme.com/package-shipped.mp3'>
+      &lt;/audio&gt;
+      &lt;audio url=&#39;http://acme.com/package-shipped.mp3&#39;&gt;
           Your package was shipped on
-      </audio>
-      <say-as interpret-as='date'>12/01/2011</say-as>
-    </say>
-  </iq>
+      &lt;/audio&gt;
+      &lt;say-as interpret-as=&#39;date&#39;&gt;12/01/2011&lt;/say-as&gt;
+    &lt;/say&gt;
+  &lt;/iq&gt;
 ```
 
-The Rayo server will validate the component request and attach a new instance of the component to the call. In a happy day scenario the client will immediately receive an IQ result containing the newly created component's ID. The component's ID is combined with the call's JID to control the component (e.g. pause, resume, stop, etc.) and to corelate events coming from the component as well.
+The Rayo server will validate the component request and attach a new instance of the component to the call. In a happy day scenario the client will immediately receive an IQ result containing the newly created component&#39;s ID. The component&#39;s ID is combined with the call&#39;s JID to control the component (e.g. pause, resume, stop, etc.) and to corelate events coming from the component as well.
 
-A component's JID is calculated by combining the call's JID with the newly created component's ID like so: `<call-id>@<rayo-domain>/<component-id>`
+A component&#39;s JID is calculated by combining the call&#39;s JID with the newly created component&#39;s ID like so: `&lt;call-id&gt;@&lt;rayo-domain&gt;/&lt;component-id&gt;`
 
 ```xml
-  <!-- Server responds a unique ID -->
-  <iq type='result' to='16577@app.rayo.net/1' to='9f00061@call.rayo.net/1'>
-     <ref id='fgh4590' xmlns='urn:xmpp:rayo:1' />
-  </iq>
+  &lt;!-- Server responds a unique ID --&gt;
+  &lt;iq type=&#39;result&#39; to=&#39;16577@app.rayo.net/1&#39; to=&#39;9f00061@call.rayo.net/1&#39;&gt;
+     &lt;ref id=&#39;fgh4590&#39; xmlns=&#39;urn:xmpp:rayo:1&#39; /&gt;
+  &lt;/iq&gt;
 ```
 
-NOTE: Remember that Rayo executes components asynchronously and in many cases more than one component can run at the same time. For example, you can have the `<record xmlns='' />` component running throught the entire while you interact with the user using the "say" and "ask" components resulting in the entire call being recorded.
+NOTE: Remember that Rayo executes components asynchronously and in many cases more than one component can run at the same time. For example, you can have the `&lt;record xmlns=&#39;&#39; /&gt;` component running throught the entire while you interact with the user using the &quot;say&quot; and &quot;ask&quot; components resulting in the entire call being recorded.
 
 Component Commands
 -------------------
-Components are controlled by sending command messages to their unique JID. The only command required by all components is the `<stop/>` command.
+Components are controlled by sending command messages to their unique JID. The only command required by all components is the `&lt;stop/&gt;` command.
 
 ```xml
-  <iq type='set' to='9f00061@call.rayo.net/fgh4590' from='16577@app.rayo.net/1'>
-    <stop xmlns='urn:xmpp:rayo:1' />
-  </iq>
+  &lt;iq type=&#39;set&#39; to=&#39;9f00061@call.rayo.net/fgh4590&#39; from=&#39;16577@app.rayo.net/1&#39;&gt;
+    &lt;stop xmlns=&#39;urn:xmpp:rayo:1&#39; /&gt;
+  &lt;/iq&gt;
 ```
 
-As you'll see in the following chapters, component developers can get very creative with the command they support allowing for some really interesting capabilities. For example, the ability to pause and resum audio playback as well as muting and unmuting the caller's microphone while in a conference. 
+As you&#39;ll see in the following chapters, component developers can get very creative with the command they support allowing for some really interesting capabilities. For example, the ability to pause and resum audio playback as well as muting and unmuting the caller&#39;s microphone while in a conference. 
 
 Component Events
 -----------------
-Events are specialized lifecycle messages that flow from a component instance to the Rayo client that's controlling the call. As you'll see in the following chapters, component events are very powerful and can provide great insight into a running application. 
+Events are specialized lifecycle messages that flow from a component instance to the Rayo client that&#39;s controlling the call. As you&#39;ll see in the following chapters, component events are very powerful and can provide great insight into a running application. 
 
-The only event required by all components is the `<complete xmlns='urn:xmpp:rayo:ext:complete:1' />`. This is an example complete event produced by the `<say urn:xmpp:tropo:say:1/>` component when audio playback has completed succesfully.
+The only event required by all components is the `&lt;complete xmlns=&#39;urn:xmpp:rayo:ext:complete:1&#39; /&gt;`. This is an example complete event produced by the `&lt;say urn:xmpp:tropo:say:1/&gt;` component when audio playback has completed succesfully.
 
 ```xml
-  <presence to='9f00061@call.rayo.net/fgh4590' from='16577@app.rayo.net/1'>
-   <complete xmlns='urn:xmpp:rayo:ext:1'>
-     <success xmlns='urn:xmpp:tropo:say:complete:1' />
-   </complete>
-  </presence>
+  &lt;presence to=&#39;9f00061@call.rayo.net/fgh4590&#39; from=&#39;16577@app.rayo.net/1&#39;&gt;
+   &lt;complete xmlns=&#39;urn:xmpp:rayo:ext:1&#39;&gt;
+     &lt;success xmlns=&#39;urn:xmpp:tropo:say:complete:1&#39; /&gt;
+   &lt;/complete&gt;
+  &lt;/presence&gt;
 ```
 
 
