@@ -11,7 +11,8 @@ This is component is still under active development. Right now the API does look
       initial-timeout='2000'
       inter-digit-timeout='2000'
       sensitivity='0.5'
-      min-confidence='0.5'>
+      min-confidence='0.5'
+      max-silence='2000'>
     <grammar url="http://grammarserver.com/digits?min=1&amp;max=10" />
     <grammar content-type='application/grammar+voxeo'>
       [4 DIGITS]
