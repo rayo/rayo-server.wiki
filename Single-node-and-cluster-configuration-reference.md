@@ -77,17 +77,17 @@ The Rayo Gateway is a proxy between the Rayo Nodes and the XMPP Server. Followin
     <tr>
         <td>xmpp.xml</td>
         <td>WEB-INF</td>
-        <td><p>**Defines XMPP Server domains**. Each of the "xmpp:servdomain" entries defines domains and IP addresses that both Jabber servers and Rayo Nodes can use to send XMPP commands to this Rayo Server. Any messages coming from domains that are not in that list will be ignored by the Rayo Server. So it is important that both Gateway internal and external domains are included on this list.</p></td>
+        <td><p>**Defines XMPP Server domains**. Each of the "xmpp:servdomain" entries defines domains and IP addresses that both Jabber servers and Rayo Nodes can use to send XMPP commands to this Rayo Server. Any messages coming from domains that are not in this list will be ignored by the Rayo Gateway. So it is important that both Gateway internal and external domains are included on this list.</p></td>
     </tr>
     <tr>
-        <td>gateway-xmpp.xml</td>
+        <td>external-domains.properties</td>
         <td>WEB-INF</td>
-        <td><p>Defines different Spring Framework hooks. It has two variables that need to be configured:</p>
-<ul>
-    <li>**internalDomains**: Defines the Gateway internal domains. Rayo Nodes will only be able to send XMPP messages to the domains on this list. The first internal domain name will be used as 'to' argument when delivering messages to the Rayo Nodes.</li>
-    <li>**externalDomains**: Defines the Gateway external domains. Jabber clients will only be able to send XMPP messages to the domains on this list. The first external domain will be used as 'to' argument when delivering messages to the jabber servers.</li>
-</ul>
-</td>
+        <td><p>Defines the list of external domains that this Rayo Gateway is listening to. The first entry on this list is the domain name that the Gateway will use when sending messages to Client Applications.</p></td>
+    </tr>
+    <tr>
+        <td>internal-domains.properties</td>
+        <td>WEB-INF</td>
+        <td><p>Defines the list of internal domains that this Rayo Gateway is listening to. The first entry on this list is the domain name that the Gateway will use when sending messages to Rayo Nodes.</p></td>
     </tr>
     <tr>
         <td>rayo-routing.properties</td>
