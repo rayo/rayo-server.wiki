@@ -18,4 +18,4 @@ After starting Prism, browse to http://PRISM_SERVER:PORT_NUMBER/rayo. You should
 
 ## Configuring a clustered or a remote environment
 
-If you are installing a rayo cluster or you plan to run Rayo on an environment other than localhost then you should also have a look to the [Single node and cluster configuration reference] document.
+If you are installing a rayo cluster or you plan to run Rayo on an environment other than localhost then you should also have a look to the [[Single node and cluster configuration reference]] document.
