@@ -6,4 +6,4 @@ Our Hudson server is here: [[http://hudson.voxeolabs.com/hudson/]]
 
 ## Downloading the latest healthy build
 
-To download the latest Rayo build you only need to navigate into the [Rayo Project](http://hudson.voxeolabs.com/hudson/job/Rayo/) and you will find rayo.war at the top of the screen in the Latest Successful Artifacts section. Alternatively you can just click on this [quick shortcut](http://hudson.voxeolabs.com/hudson/job/Rayo/lastSuccessfulBuild/artifact/rayo-war/target/rayo.war).
+To download the latest Rayo build you only need to navigate into the [Rayo Project](http://hudson.voxeolabs.com/hudson/job/Rayo/) and you will find rayo.war at the top of the screen in the Latest Successful Artifacts section. The name of the WAR file will contain the actual build number. 
