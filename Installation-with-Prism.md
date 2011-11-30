@@ -12,7 +12,7 @@ Prism may run on OSX, Linux (RHEL/CentOS/Debian/Ubuntu) and Windows. Prism is av
 
 5060:rayo
 
-* Finally, start prism.
+* Finally, start Prism.
 
 ## Checking the installation
 
