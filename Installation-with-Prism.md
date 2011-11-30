@@ -14,4 +14,4 @@ Prism may run on OSX, Linux (RHEL/CentOS/Debian/Ubuntu) and Windows. Prism is av
 
 ## Checking the installation
 
-After starting Prism, browse to http://PRISM_SERVER/rayo. You should view there the [[Rayo Server Dashboard]].
+After starting Prism, browse to http://PRISM_SERVER:PORT_NUMBER/rayo. You should view there the [[Rayo Server Dashboard]]. Please note that by default Prism server will execute on port 8080.
