@@ -6,7 +6,7 @@ Prism may run on OSX, Linux (RHEL/CentOS/Debian/Ubuntu) and Windows. Prism is av
 
 * You can first [[Building Rayo From Source]] or [[Downloading the latest automated build]].
 * While Prism will hot deploy new WARs, it is recommended to shutdown the application server and media server the first time
-* Remove all files present in /opt/voxeo/prism/apps/*
+* If you deployed rayo previously then you should remove any other rayo WAR file or rayo folder within the /opt/voxeo/prism/apps/ directory
 * Copy the rayo.war that you got on the first step into /opt/voxeo/prism/apps/
 * Modify the configuration file /opt/voxeo/prism/conf/portmappings.properties so that only this line is there (other lines may be commented out):
 
