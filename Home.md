@@ -3,16 +3,16 @@
 For Everyone
 ------------
 * [[Introduction]]
-* [[Output Component]]
-* [[Input Component]]
-* [[Record Component]]
-* [[Join API]]
-* [[Active Speaker]]
-* [[DTMF Command]]
+* Media Components
+    * [[Output]]
+    * [[Input]]
+    * [[Record]]
+    * [[Join]]
+* [[Sending DTMF]]
 * [[Monitoring]] (JMX and REST/JSON)
 * [[Reporting and CDR]]
-* [[Rayo Server Dashboard]]
-* [[Rayo Debug Console]]
+* [[Server Dashboard]]
+* [[Debug Console]]
 * [[Changelog]]
 
 For Developers
