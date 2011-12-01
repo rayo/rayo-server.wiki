@@ -8,6 +8,7 @@ For Everyone
     * [[Input]]
     * [[Record]]
     * [[Join]]
+    * [[Mixers]]
 * [[Sending DTMF]]
 * [[Monitoring]] (JMX and REST/JSON)
 * [[Reporting and CDR]]
@@ -31,4 +32,3 @@ For Developers
 In the works (EXPERIMENTAL)
 --------------
 * [[Clustering]]
-* [[Mixer API]]
