@@ -1,36 +1,29 @@
 ## Punchblock Console
 
-The punchblock-console is a Ruby application that lets you easily use Rayo, our new XMPP based asynchronous protocol, to communicate with your Rayo Server. 
+The punchblock-console is a Ruby gem and command line application that lets you easily test a Rayo server  by performing basic call control.
 
 ## Requirements
 
-* The project is available here: [[https://github.com/rayo/punchblock]]
-* You need to be running Ruby v1.8.7-p334+ or v1.9.2
+* You need to be running Ruby v1.9.2 or higher
 
 ## Installation 
 
-Run the following commands:
+Run the following command:
 
-* git clone git@github.com:tropo/punchblock.git
+* gem install punchblock-console
 
 ## Launching the punchblock console
 
 Run:
 
-* cd punchblock
-* bundle install
-* bin/punchblock-console --help
+* pbconsole --help
 
 ## Screencast
+
+WARNING: Out of date, but the idea is similar.
 
 How Punchblock works:
 
 * Recommend watching in HD/Fullscreen
 * [[http://blip.tv/tropo-/introduction-to-punchblock-5268149]]
 * Password: punchblockthis!
-
-## Troubleshooting
-
-Some users have had problems with Blink. If you use Blink then do not forget do disable the Proxy and Use Account options.
-
-If still your calls do not reach Prism then chances are there is some port conflicts. Try to check whether port 5061 is open. If it is not then you may try with a different port number to see if that solves the problem.
