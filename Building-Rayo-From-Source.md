@@ -9,6 +9,9 @@ Rayo's repository is made up of several projects:
 * rayo-core: Contains Rayo's core model classes and services. 
 * rayo-server: Implements the Rayo protocol, SIP handling, Jetlang actors support and more server related stuff.
 * rayo-war: Contains the Rayo's web application artifacts and configuration files.
+* rayo-gateway: A Rayo Gateway is the component that lets you create clusters of multiple rayo servers.
+* rayo-storage: Cassandra based storage service to use as persistence store by multiple Rayo Gateways
+* rayo-sbcrouter: An SBC component to use with Rayo
 
 ## Building the sources
 
