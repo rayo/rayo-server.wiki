@@ -26,3 +26,5 @@ Then build Rayo:
 The war will then be available as:
 
 * rayo-server/rayo-war/target/rayo.war
+
+Bear in mind also that you can always use the latest milestone available from our [continuous integration server](https://github.com/rayo/rayo-server/wiki/Downloading-the-latest-automated-build). 
