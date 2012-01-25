@@ -7,8 +7,8 @@ Prism may run on OSX, Linux (RHEL/CentOS/Debian/Ubuntu) and Windows. Prism is av
 * You can first [[Building Rayo From Source]] or [[Downloading the latest automated build]].
 * Stop Prism if running.
 * If you deployed rayo previously then you should remove any other rayo WAR file or rayo folder within the /opt/voxeo/prism/apps/ directory
-* Copy the rayo.war that you got on the first step into /opt/voxeo/prism/apps/
-* Modify the configuration file /opt/voxeo/prism/conf/portmappings.properties so that only this line is there (other lines may be commented out):
+* Copy the rayo WAR file that you got on the first step into /opt/voxeo/prism/apps/
+* Modify the configuration file /opt/voxeo/prism/conf/portmappings.properties if needed so that only this line is there (other lines may be commented out):
 
 5060:rayo
 
@@ -20,4 +20,4 @@ After starting Prism, browse to http://PRISM_SERVER:PORT_NUMBER/rayo. You should
 
 ## Configuring a clustered or a remote environment
 
-If you are installing a rayo cluster or you plan to run Rayo on an environment other than localhost then you should also have a look to the [[Single node and cluster configuration reference]] document.
+If you are installing a Rayo cluster or you plan to run Rayo on an environment other than localhost then you should also have a look to the [[Single node and cluster configuration reference]] document.
