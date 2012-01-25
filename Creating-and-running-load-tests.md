@@ -4,7 +4,7 @@
 
 Our load testing suite runs from our [Jenkins box](http://ci.voxeolabs.net). Jenkins does have a plug-in for The Grinder which shows very nice graphics for each load test execution. That way it is very easy to compare performance across different builds. 
 
-![Jenkins 1](https://github.com/rayo/rayo-load-tests/blob/master/images/load1.png?raw=true)
+![See an example here](http://ci.voxeolabs.net/jenkins/job/Rayo%20Load%20Tests/lastSuccessfulBuild/grinder/)
 
 ### Creating a Test Script
 
