@@ -1,6 +1,6 @@
 ## Test Status
 Rayo Server provides a test status page on Hudson and can be viewed here:
-http://hudson.voxeolabs.com/hudson/job/Rayo/
+http://ci.voxeolabs.net/jenkins/job/Rayo/
 
 ## Running Tests
 * To run all tests: mvn test
@@ -10,4 +10,4 @@ http://hudson.voxeolabs.com/hudson/job/Rayo/
 ## Debugging
 /opt/voxeo/prism/bin/prism run as-debug
 
-This will start the app sever and wait until you attach on port 8000.
+This will start the Prism app sever in debug mode. It will wait until you attach a Java debugger on port 8000.
