@@ -14,7 +14,6 @@ For Everyone
 * [[Reporting and CDR]]
 * [[Server Dashboard]]
 * [[Debug Console]]
-* [[Changelog]]
 
 For Developers
 --------------
