@@ -39,7 +39,7 @@ XMPP provides a secure channel for routing small XML messages between networks i
 
 ![Rayo over XMPP](http://rayo.org/images/spec/xmppfederation.png)
 
-This diagram shows a call (‘7bace1’) being controlled by an XMPP client logged in as app1@acme.com. Don’t worry about the details here, the concept is that app1@acme.com does not need to explicitly trust the rayo.net domain. Nor does it need to establish a direct connection to rayo.net. Instead, the client domain (i.e. acme.com) creates a trust boundary on behalf of the client. Messages flow quickly and efficiently between these trust boundaries via persistent TCP sockets.
+This diagram shows a call (‘c24a49’) being controlled by an XMPP client logged in as app1@acme.com. Don’t worry about the details here, the concept is that app1@acme.com does not need to explicitly trust the rayo.net domain. Nor does it need to establish a direct connection to rayo.net. Instead, the client domain (i.e. acme.com) creates a trust boundary on behalf of the client. Messages flow quickly and efficiently between these trust boundaries via persistent TCP sockets.
 
 For a great introduction to XMPP, I highly recommend Chapter 2 of “XMPP: The Definitive Guide” (http://oreilly.com/catalog/9780596521264). The author, Peter Saint-Andre, is the executive director of the XMPP Software Foundation and very passionate about XMPP and related technologies; and a fantastic writer to boot.
 
