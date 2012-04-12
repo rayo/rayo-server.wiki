@@ -7,7 +7,7 @@ So why another protocol? While call and media control protocols are nothing new,
 Key Features
 ------------
 
-* **Call Control:** Incoming calls are "offered" to clients at which point they can be answered, rejected, redirected to another destination, etc. Evey attempt is made to be shield the  Rayo client from the low level telephony protocol (e.g. SIP, Jingle, PSTN, etc.)
+* **Call Control:** Incoming calls are "offered" to clients at which point they can be answered, rejected, redirected to another destination, etc. Every attempt is made to be shield the  Rayo client from the low level telephony protocol (e.g. SIP, Jingle, PSTN, etc.)
 * **Audio File Playback:** A compatible Rayo server will fetch a file from a a specified URL and play the containing audio to the caller.
 * **Speech Synthesis / TTS:** In cases where dynamic data must be spoken, a Speech Synthesis engine many be used to play computer generated speech to the caller.
 * **DTMF / Touch-tone Events:** Rayo surfaces real-time event when the caller presses keys on their touch-tone keypad.
@@ -39,7 +39,7 @@ XMPP provides a secure channel for routing small XML messages between networks i
 
 ![Rayo over XMPP](http://rayo.org/images/spec/xmppfederation.png)
 
-This diagram shows a call (‘c24a49’) being controlled by an XMPP client logged in as app1@acme.com. Don’t worry about the details here, the concept is that app1@acme.com does not need to explicitly trust the rayo.net domain. Nor does it need to establish a direct connection to rayo.net. Instead, the client domain (i.e. acme.com) creates a trust boundary on behalf of the client. Messages flow quickly and efficiently between these trust boundaries via persistent TCP sockets.
+This diagram shows a call (‘c24a49’) being controlled by an XMPP client logged in as hello@acme.com. Don’t worry about the details here, the concept is that hello@acme.com does not need to explicitly trust the rayo.net domain. Nor does it need to establish a direct connection to rayo.net. Instead, the client domain (i.e. acme.com) creates a trust boundary on behalf of the client. Messages flow quickly and efficiently between these trust boundaries via persistent TCP sockets.
 
 For a great introduction to XMPP, I highly recommend Chapter 2 of “XMPP: The Definitive Guide” (http://oreilly.com/catalog/9780596521264). The author, Peter Saint-Andre, is the executive director of the XMPP Software Foundation and very passionate about XMPP and related technologies; and a fantastic writer to boot.
 
@@ -53,7 +53,7 @@ Rayo uses presence information to automatically distribute calls between clients
 
 To demonstrate further, let’s use a fictitious cloud telephony service named Rayo.net. Presumably, Rayo.net has a web portal where developers can signup, buy phone numbers and map those phone numbers to an application.
 
-First, the developer creates a new application by providing a name and are code.
+First, the developer creates a new application by providing a name and an area code.
 
 ![Provisioning Step 1](http://rayo.org/images/spec/wizard1.png)
 
@@ -271,7 +271,7 @@ Components extend the Rayo protocol by providing additional media and call contr
 
 Components are started by sending a specialized command to the Rayo server. This example shows the use of the `<say xmlns='urn:xmpp:tropo:say:1'/>` component. Don't worry about the specifics of the `<say/>` element for now. We'll discuss each component in detail in the folowing chapters. The key point here is that a component request is being sent to the call's JID.
 
-NOTE: You can easily spot a component request because the namespace will be in the format urn:xmpp:rayo:COMPONENT_NAME:1
+NOTE: You can easily spot a component request because the namespace will be in the format urn:xmpp:rayo:NAMESPACE:COMPONENT_NAME:1
 
 ```xml
   <iq type='set' to='9f00061@call.rayo.net/1' from='16577@app.rayo.net/1'>
@@ -299,7 +299,7 @@ A component's JID is calculated by combining the call's JID with the newly creat
   </iq>
 ```
 
-NOTE: Remember that Rayo executes components asynchronously and in many cases more than one component can run at the same time. For example, you can have the `<record xmlns='' />` component running throught the entire while you interact with the user using the "say" and "ask" components resulting in the entire call being recorded.
+NOTE: Remember that Rayo executes components asynchronously and in many cases more than one component can run at the same time. For example, you can have the `<record xmlns='' />` component running throught the entire call's lifetime while you interact with the user using the "say" and "ask" components resulting in the entire call being recorded.
 
 Component Commands
 -------------------
@@ -311,7 +311,7 @@ Components are controlled by sending command messages to their unique JID. The o
   </iq>
 ```
 
-As you'll see in the following chapters, component developers can get very creative with the command they support allowing for some really interesting capabilities. For example, the ability to pause and resum audio playback as well as muting and unmuting the caller's microphone while in a conference. 
+As you'll see in the following chapters, component developers can get very creative with the command they support allowing for some really interesting capabilities. For example, the ability to pause and resume audio playback as well as muting and unmuting the caller's microphone while in a conference. 
 
 Component Events
 -----------------
