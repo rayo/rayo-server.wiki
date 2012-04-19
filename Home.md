@@ -27,6 +27,7 @@ For Developers
 * [[Message Interceptors]]
 * [[Forwarding events to your XMPP domain ( JID Lookup Service )]]
 * [[Single Node and Cluster configuration reference]]
+* [[Integration with Tropo's Provisioning API]]
 
 In the works (EXPERIMENTAL)
 --------------
