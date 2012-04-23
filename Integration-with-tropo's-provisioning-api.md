@@ -69,6 +69,7 @@ When running that command the following will happen:
 Sometimes you might be running Rayo on a single Prism server but you still might want to use or connect to an instance of a Provisioning API server. In this case the configuration steps are mainly the same but there are a couple of things that change, since on a single Rayo server we do not use Cassandra but a very simple [routing properties file](https://github.com/rayo/rayo-server/wiki/Forwarding-events-to-your-xmpp-domain-%28-jid-lookup-service-%29).
 
 Nevertheless, the approach is very similar:
+
 1. Download the last version of the [Rayo Provisioning Properties Agent](http://ci.voxeolabs.net/jenkins/job/Rayo/lastSuccessfulBuild/artifact/rayo-provisioning-properties-agent/target/rayo-provisioning-properties-agent-2.0-SNAPSHOT.jar) and drop it into your Rayo installation's WEB-INF/lib folder. This uses to be in /opt/voxeo/prism/rayo/WEB-INF/lib.
 2. Copy the agent configuration properties file - [provisioning.properties](https://github.com/rayo/rayo-server/blob/master/rayo-provisioning-properties-agent/src/main/resources/provisioning.properties) into the WEB-INF folder.
 3. From here you can follow the instructions in the clustered scenario.
