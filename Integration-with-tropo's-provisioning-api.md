@@ -52,7 +52,9 @@ To integrate your Rayo Cluster (gateway) with the Provisioning API you need to f
 
 Here is an example:
 
+```
 curl -v -H "Content-Type: application/json" -X POST -d '{"name":"myapp", **"voiceUrl":"myapp@apps.rayo.com"**,"messagingUrl":"myapp@apps.rayo.com", **"platform":"rayo"**, "partition":"staging"}' username:password@api.tropo.com/rest/v1/applications
+```
 
 When running that command the following will happen:
 
