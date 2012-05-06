@@ -14,6 +14,7 @@ For Everyone
 * [[Reporting and CDR]]
 * [[Server Dashboard]]
 * [[Debug Console]]
+* [[Clustering]]
 
 For Developers
 --------------
@@ -28,7 +29,3 @@ For Developers
 * [[Forwarding events to your XMPP domain ( JID Lookup Service )]]
 * [[Single Node and Cluster configuration reference]]
 * [[Integration with Tropo's Provisioning API]]
-
-In the works (EXPERIMENTAL)
---------------
-* [[Clustering]]
