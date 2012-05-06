@@ -90,7 +90,7 @@ The following example registers an application named _voxeolabs_ on the platform
 
 ```sh
 curl http://localhost:8080/rayo/jmx/exec/com.rayo.gateway:Type=Admin,name=Admin/registerApplication/staging/voxeolabs/voxeolabs@xmpp-ext.qa.voxeolabs.net
-```xml
+```
 
 **Adding an address to an application**
 
@@ -114,7 +114,7 @@ The following example removes the application with a JID _voxeolabs@xmpp-ext.qa.
 
 ```sh
 curl http://localhost:8080/rayo/jmx/exec/com.rayo.gateway:Type=Admin,name=Admin/unregisterApplication/voxeolabs@xmpp-ext.qa.voxeolabs.net
-```xml
+```
 
 ## Administration
 
