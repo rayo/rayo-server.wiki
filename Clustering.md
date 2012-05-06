@@ -71,7 +71,7 @@ There is many advantages on using Cassandra. However one of the less known is th
 
 If you have got your Rayo Cluster from Voxeolabs then chances are you already got Virgil installed. If that's the case then browse to http://your-rayo-gateway:9080 to see if Virgil is there listening. If not, then perhaps is listening at other port or you could ask us to install it. Or you can also try to install it yourself. There is instructions at [Virgil's website](http://code.google.com/a/apache-extras.org/p/virgil/downloads/list). Here is an example on how the Rayo Gateway's distributed storage can be seen from Virgil:
 
-[Browsing Cassandra](images/virgil.png)
+![Browsing Cassandra](images/virgil.png)
 
 ## Managing Rayo Applications
 
