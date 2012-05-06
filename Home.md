@@ -9,12 +9,12 @@ For Everyone
     * [[Record]]
     * [[Join]]
     * [[Mixers]]
+* [[Clustering]]
 * [[Sending DTMF]]
 * [[Monitoring]] (JMX and REST/JSON)
 * [[Reporting and CDR]]
 * [[Server Dashboard]]
 * [[Debug Console]]
-* [[Clustering]]
 
 For Developers
 --------------
