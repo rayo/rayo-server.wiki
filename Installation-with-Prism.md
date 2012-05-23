@@ -12,6 +12,10 @@ Prism may run on OSX, Linux (RHEL/CentOS/Debian/Ubuntu) and Windows. Prism is av
 
 5060:rayo
 
+* Modify the configuration file /opt/voxeo/prism/apps/rayo/WEB-INF/classes/rayo-routing.properties so that you may route incoming calls to your JID:
+
+.*=youruser@yourdomain
+
 * Finally, start Prism.
 
 ## Checking the installation
