@@ -4,7 +4,7 @@ Prism may run on OSX, Linux (RHEL/CentOS/Debian/Ubuntu) and Windows. Prism is av
 
 ## Deploying Rayo Server
 
-* You can first [[Building Rayo From Source]] or [[Downloading the latest automated build]]. (Make sure to download the rayo war file and not the rayo-gateway ware file, which is for Rayo clusters.)
+* You can first [[Building Rayo From Source]] or [[Downloading the latest automated build]]. (Make sure to download the rayo.bxxx.war file and not the rayo-gateway.bxxx.war file, which is for Rayo clusters.)
 * Stop Prism if running.
 * If you deployed rayo previously then you should remove any other rayo WAR file or rayo folder within the /opt/voxeo/prism/apps/ directory
 * Copy the rayo WAR file that you got on the first step into /opt/voxeo/prism/apps/
