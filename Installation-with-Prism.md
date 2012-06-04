@@ -4,7 +4,7 @@ Prism may run on OSX, Linux (RHEL/CentOS/Debian/Ubuntu) and Windows. Prism is av
 
 ## Deploying Rayo Server
 
-* You can first [[Building Rayo From Source]] or [[Downloading the latest automated build]].
+* You can first [[Building Rayo From Source]] or [[Downloading the latest automated build]]. (Make sure to download the rayo war file and not the rayo-gateway ware file, which is for Rayo clusters.)
 * Stop Prism if running.
 * If you deployed rayo previously then you should remove any other rayo WAR file or rayo folder within the /opt/voxeo/prism/apps/ directory
 * Copy the rayo WAR file that you got on the first step into /opt/voxeo/prism/apps/
@@ -20,7 +20,7 @@ Prism may run on OSX, Linux (RHEL/CentOS/Debian/Ubuntu) and Windows. Prism is av
 
 ## Checking the installation
 
-After starting Prism, browse to http://PRISM_SERVER:PORT_NUMBER/rayo. (If you get a 404 not found error, try http://PRISM_SERVER:PORT_NUMBER/rayo-gateway.VERSION_NUMBER) You should see the Rayo [[Server Dashboard]]. Please note that by default Prism server will execute on port 8080.
+After starting Prism, browse to http://PRISM_SERVER:PORT_NUMBER/rayo. You should see the Rayo [[Server Dashboard]]. Please note that by default Prism server will execute on port 8080.
 
 ## Configuring a clustered or a remote environment
 
