@@ -7,9 +7,9 @@ So why another protocol? While call and media control protocols are nothing new,
 Key Features
 ------------
 
-* **Call Control:** Incoming calls are "offered" to clients at which point they can be answered, rejected, redirected to another destination, etc. Every attempt is made to be shield the  Rayo client from the low level telephony protocol (e.g. SIP, Jingle, PSTN, etc.)
-* **Audio File Playback:** A compatible Rayo server will fetch a file from a a specified URL and play the containing audio to the caller.
-* **Speech Synthesis / TTS:** In cases where dynamic data must be spoken, a Speech Synthesis engine many be used to play computer generated speech to the caller.
+* **Call Control:** Incoming calls are "offered" to clients at which point they can be answered, rejected, redirected to another destination, etc. Every attempt is made to shield the  Rayo client from the low level telephony protocol (e.g. SIP, Jingle, PSTN, etc.)
+* **Audio File Playback:** A compatible Rayo server will fetch a file from a specified URL and play the containing audio to the caller.
+* **Speech Synthesis / TTS:** In cases where dynamic data must be spoken, a Speech Synthesis engine may be used to play computer generated speech to the caller.
 * **DTMF / Touch-tone Events:** Rayo surfaces real-time event when the caller presses keys on their touch-tone keypad.
 * **Speech Recognition:** Enables the phone application to take spoken queues allowing for sophisticated voice-driven menus and directory services.
 * **Call Recording:** Can be used to capture the caller’s voice (e.g. Voicemail) or both sides of the call for auditing and compliance purposes.
@@ -31,7 +31,7 @@ For a complete list of Rayo message types check out the chapter titled “[[Rayo
 
 As previously mentioned, Rayo is a message-oriented XML protocol. In other words, commands and events are communicated between the client and server using XML documents. This basic design allows Rayo messages to be delivered using virtually any wire protocol. That said, few transports offer such an advanced level of message routing, security and domain federation as the Extensible Messaging and Presence Protocol (XMPP). 
 
-The following chapter introduces basic XMPP concepts and describes best practices for tunnelling Rayo over XMPP.
+The following chapter introduces basic XMPP concepts and describes best practices for tunneling Rayo over XMPP.
 
 Rayo over XMPP
 ===============
@@ -39,7 +39,7 @@ XMPP provides a secure channel for routing small XML messages between networks i
 
 ![Rayo over XMPP](http://rayo.org/images/spec/xmppfederation.png)
 
-This diagram shows a call (‘c24a49’) being controlled by an XMPP client logged in as hello@acme.com. Don’t worry about the details here, the concept is that hello@acme.com does not need to explicitly trust the rayo.net domain. Nor does it need to establish a direct connection to rayo.net. Instead, the client domain (i.e. acme.com) creates a trust boundary on behalf of the client. Messages flow quickly and efficiently between these trust boundaries via persistent TCP sockets.
+This diagram shows a call (‘c24a49’) being controlled by an XMPP client logged in as hello@acme.com. Don’t worry about the details here, the concept is that hello@acme.com does not need to explicitly trust the rayo.org domain. Nor does it need to establish a direct connection to rayo.org. Instead, the client domain (i.e. acme.com) creates a trust boundary on behalf of the client. Messages flow quickly and efficiently between these trust boundaries via persistent TCP sockets.
 
 For a great introduction to XMPP, I highly recommend Chapter 2 of “XMPP: The Definitive Guide” (http://oreilly.com/catalog/9780596521264). The author, Peter Saint-Andre, is the executive director of the XMPP Software Foundation and very passionate about XMPP and related technologies; and a fantastic writer to boot.
 
@@ -51,7 +51,7 @@ What if we could apply presence to inter-system communication? Using presence fo
 
 Rayo uses presence information to automatically distribute calls between clients as they become online. As new clients come online, their presence information flows to the Rayo domain and they are automatically put into routing. 
 
-To demonstrate further, let’s use a fictitious cloud telephony service named Rayo.net. Presumably, Rayo.net has a web portal where developers can signup, buy phone numbers and map those phone numbers to an application.
+To demonstrate further, let’s use a fictitious cloud telephony service named Rayo.net. Presumably, Rayo.net has a web portal where developers can signup, buy phone numbers, and map those phone numbers to an application.
 
 First, the developer creates a new application by providing a name and an area code.
 
@@ -247,7 +247,7 @@ If the caller hangs up the call Rayo will produce an `<end/>` event with a `<han
 </presence>
 ```
 
-Note: A Rayo `<end/>` indicates that the call has been disconnected and that no more events are possible for this call. Therefore, the `<end/>` event is a perfect point for clients to clean up resources related to the controlling of the call.
+Note: A Rayo `<end/>` indicates that the call has been disconnected and that no more events are possible for this call. Therefore, the `<end/>` event is a perfect point for clients to clean up resources related to controlling the call.
 
 Forcing a call to end
 ---------------------
