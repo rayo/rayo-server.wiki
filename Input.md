@@ -3,7 +3,7 @@ The goal of the Media Input API is to offer low level access to the call for tho
 This is component is still under active development. Right now the API does look like this:
 
 ```xml
-<iq type='set' to='9f00061@call.rayo.net/1' from='16577@app.rayo.net/1'>
+<iq type='set' to='9f00061@call.rayo.net' from='16577@app.rayo.net/1'>
   <input xmlns='urn:xmpp:rayo:input:1'
       mode='any|dtmf|speech'
       terminator='#'
