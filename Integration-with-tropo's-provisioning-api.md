@@ -43,6 +43,14 @@ To integrate your Rayo Cluster (gateway) with the Provisioning API you need to f
         <td>com.rayo.provisioning.api</td>
         <td>The URL of the Rayo provisioning API. e.g. http://api.tropo.com/rest</td>
     </tr>
+    <tr>
+        <td>com.rayo.provisioning.api.username</td>
+        <td>A Provisioning API username. This should be the same username that owns the different applications created via the Provisioning API command line.</td>
+    </tr>
+    <tr>
+        <td>com.rayo.provisioning.api.password</td>
+        <td>The password of the Provisioning APi username</td>
+    </tr>
 </table>
 
 4. Create your application using the Provisioning API. There are two very important things you need to remember when doing this:
