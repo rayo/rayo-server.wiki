@@ -1,6 +1,6 @@
 # Index
 
-For Everyone
+For Clients
 ------------
 * [[Introduction]]
 * Media Components
@@ -9,12 +9,7 @@ For Everyone
     * [[Record]]
     * [[Join]]
     * [[Mixers]]
-* [[Clustering]]
 * [[Sending DTMF]]
-* [[Monitoring]] (JMX and REST/JSON)
-* [[Reporting and CDR]]
-* [[Server Dashboard]]
-* [[Debug Console]]
 
 For Developers
 --------------
@@ -30,5 +25,10 @@ For Operations
 --------------
 * [[Installation with Prism]]
 * [[Forwarding events to your XMPP domain ( JID Lookup Service )]]
+* [[Clustering]]
 * [[Single Node and Cluster configuration reference]]
 * [[Integration with Tropo's Provisioning API]]
+* [[Monitoring]] (JMX and REST/JSON)
+* [[Reporting and CDR]]
+* [[Server Dashboard]]
+* [[Debug Console]]
