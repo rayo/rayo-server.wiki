@@ -9,6 +9,7 @@ For Clients
     * [[Record]]
     * [[Join]]
     * [[Mixers]]
+* [[CPA]]
 * [[Sending DTMF]]
 
 For Developers
