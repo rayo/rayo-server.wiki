@@ -42,5 +42,5 @@ Events
   <presence to='16577@app.rayo.net/1' from='9f00061@call.rayo.net/fgh4590'>
       <match mode="cpa" duration="2000" signal="beep" type="machine_detected"/>
   </presence>
-
+```
 We use the match element to report CPA occurrences. Match in this case is not wrapped by complete as we will keep getting occurrences until we stop the CPA input component.
