@@ -42,5 +42,30 @@ Events
   <presence to='16577@app.rayo.net/1' from='9f00061@call.rayo.net/fgh4590'>
       <match mode="cpa" duration="2000" signal="beep" type="machine_detected"/>
   </presence>
+
+<presence to='16577@app.rayo.net/1' from='9f00061@call.rayo.net/fgh4590'>
+  <match xmlns='urn:xmpp:rayo:input:complete:1'>
+    <result xmlns="http://www.w3c.org/2000/11/nlsml" xmlns:xf="http://www.w3.org/2000/xforms" grammar="http://foodorder">
+      <input mode="cpa" confidence="100">beep</input>
+      <interpretation confidence="100">
+        <xf:model>
+          <string name="signal" range="closed">
+            <value>beep</value>
+            <value>dtmf</value>
+          </string>
+          <string name="type" range="closed">
+            <value>machine_detected</value>
+          </string>
+          <duration name="duration" precision="milliseconds"/>
+        </xf:model>
+        <xf:instance>
+          <signal>beep</signal>
+          <type>machine_detected</type>
+          <duration>2000</duration>
+        </xf:instance>
+      </interpretation
+    </result>
+  </match>
+</presence>
 ```
 We use the match element to report CPA occurrences. Match in this case is not wrapped by complete as we will keep getting occurrences until we stop the CPA input component.
