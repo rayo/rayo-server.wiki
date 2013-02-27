@@ -38,19 +38,18 @@ Events
 ------
 
 ```xml
-  <!-- Signal Received -->
-
+<!-- Signal Received -->
 <presence to='16577@app.rayo.net/1' from='9f00061@call.rayo.net/fgh4590'>
-    <signal type="beep" duration="2000"/>
-    <signal type="dtmf" tone="1"/>
-    <signal type="human"/>
-    <signal type="machine"/>
-    <signal type="fax_ced" duration="2000"/>
-    <signal type="fax_cng" duration="2000"/>
-    <signal type="ring" duration="2000"/>
-    <signal type="sit" duration="2000"/>
-    <signal type="modem" duration="2000"/>
-    <signal type="offhook" duration="2000"/>
+  <signal type="beep" duration="2000"/>
+  <signal type="dtmf" tone="1"/>
+  <signal type="human"/>
+  <signal type="machine"/>
+  <signal type="fax_ced" duration="2000"/>
+  <signal type="fax_cng" duration="2000"/>
+  <signal type="ring" duration="2000"/>
+  <signal type="sit" duration="2000"/>
+  <signal type="modem" duration="2000"/>
+  <signal type="offhook" duration="2000"/>
 </presence>
 ```
 We use the match element to report CPA occurrences. Match in this case is not wrapped by complete as we will keep getting occurrences until we stop the CPA input component.
