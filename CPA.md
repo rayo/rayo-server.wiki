@@ -63,7 +63,7 @@ Events
           <type>machine_detected</type>
           <duration>2000</duration>
         </xf:instance>
-      </interpretation
+      </interpretation>
     </result>
   </match>
 </presence>
