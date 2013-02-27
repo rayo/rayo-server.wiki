@@ -19,7 +19,8 @@ Call Progress Analysis is built on top of the [[Input]] component. To start a CP
         <ruleref uri="urn:xmpp:rayo:cpa:modem:1"/>
     </grammar>
   </input>
-</iq>```
+</iq>
+```
 
 The grammar sets which signals are we interested in and passes attributes to the CPA module using meta elements. 
 
