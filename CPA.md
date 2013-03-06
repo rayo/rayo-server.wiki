@@ -42,10 +42,9 @@ Events
 <presence to='16577@app.rayo.net/1' from='9f00061@call.rayo.net/fgh4590'>
   <signal type="beep" duration="2000"/>
   <signal type="dtmf" tone="1"/>
-  <signal type="human"/>
-  <signal type="machine"/>
-  <signal type="fax_ced" duration="2000"/>
-  <signal type="fax_cng" duration="2000"/>
+  <signal type="speech" source="human|machine"/>
+  <signal type="fax" duration="2000"/>
+  <signal type="fax-cng" duration="2000"/>
   <signal type="ring" duration="2000"/>
   <signal type="sit" duration="2000"/>
   <signal type="modem" duration="2000"/>
