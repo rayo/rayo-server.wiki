@@ -14,6 +14,7 @@ Call Progress Analysis is built on top of the [[Input]] component. To start a CP
         <meta name="minSpeechDuration" content="4000"/>
         <meta name="minVolume" content="10"/>
         <meta name="finalSilence" content="2000"/>
+        <meta name="terminate" content="true"/>
   
         <ruleref uri="urn:xmpp:rayo:cpa:dtmf:1"/>
         <ruleref uri="urn:xmpp:rayo:cpa:modem:1"/>
