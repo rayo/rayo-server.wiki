@@ -53,3 +53,16 @@ Events
 </presence>
 ```
 We use the match element to report CPA occurrences. Match in this case is not wrapped by complete as we will keep getting occurrences until we stop the CPA input component.
+
+Termination
+-----------
+
+The termination meta attribute tells the Rayo server whether the Input component should be completed upon receiving any of the specified signals or not. When termination is set to true and any of the expected signals is received your Rayo client will receive a complete event as usual, but in this case it will have the signal that triggered termination inside:
+
+```xml
+<presence to='16577@app.rayo.net/1' from='9f00061@call.rayo.net/fgh4590'>
+  <complete xmlns="urn:xmpp:rayo:ext:1">
+    <signal xmlns="urn:xmpp:rayo:input:1" duration="4690" source="machine" type="speech"/>
+  </complete>
+</presence>
+```
