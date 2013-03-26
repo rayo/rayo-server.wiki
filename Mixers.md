@@ -110,7 +110,7 @@ Fires when a participant stops speaking
 
 #Notes
 - Make sure we suport DIRECT join for mixers
-- Upgrading a DIRECT join to BARDIGED seems strange
+- Upgrading a DIRECT join to BRIDGED seems strange
 - Join the same call again replaces the exiting join irrespective of strategy
 - When sending a join command to a mixer
    - If joining a call then the gateway should invert the join and send the join command to the call instead of the mixer
