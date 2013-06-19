@@ -117,6 +117,15 @@ The Rayo client can now control the call by using one of the following commands.
     </accept>
   </iq>
 
+  <!-- Accept with early media (e.g. SIP 183). Only applies to incoming calls. -->
+  <iq type='set' to='9f00061@call.rayo.net/1' from='16577@app.rayo.net/1'>
+    <accept xmlns='urn:xmpp:rayo:1' earlyMedia='true'>
+      <!-- Sample Headers (optional) -->
+      <header name="x-skill" value="agent" />
+      <header name="x-customer-id" value="8877" />
+    </accept>
+  </iq>
+  
   <!-- Answer (e.g. SIP 200/OK). Only applies to incoming calls. -->
   <iq type='set' to='9f00061@call.rayo.net/1' from='16577@app.rayo.net/1'>
     <answer xmlns='urn:xmpp:rayo:1'>    
