@@ -37,10 +37,10 @@ Events
   <!-- Successfull Input -->
   <presence to='16577@app.rayo.net/1' from='9f00061@call.rayo.net/fgh4590'>
     <complete xmlns='urn:xmpp:rayo:ext:1'>
-      <success mode="speech" confidence="0.45" xmlns='urn:xmpp:rayo:input:complete:1'>
+      <match mode="speech" confidence="0.45" xmlns='urn:xmpp:rayo:input:complete:1'>
         <interpretation>1234</interpretation>
         <utterance>one two three four</utterance>
-      </success>
+      </match>
     </complete>
   </presence>
   
