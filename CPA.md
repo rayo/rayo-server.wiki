@@ -2,22 +2,26 @@ Call Progress Analysis is built on top of the [[Input]] component. To start a CP
 
 ```xml
 <iq type='set' to='9f00061@call.rayo.net' from='16577@app.rayo.net/1'>
-  <input xmlns='urn:xmpp:rayo:input:1'
-      mode='any|dtmf|speech|cpa'>
-      <grammar version="1.0" xml:lang="en-US"
-         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
-         xsi:schemaLocation="http://www.w3.org/2001/06/grammar 
-                             http://www.w3.org/TR/speech-grammar/grammar.xsd"
-         xmlns="http://www.w3.org/2001/06/grammar"> 
-         
-        <meta name="maxTime" content="4000"/>
-        <meta name="minSpeechDuration" content="4000"/>
-        <meta name="minVolume" content="10"/>
-        <meta name="finalSilence" content="2000"/>
-        <meta name="terminate" content="true"/>
+  <input xmlns='urn:xmpp:rayo:input:1' mode='cpa'>
+      <grammar content-type='application/srgs+xml'>
+        <![CDATA[
+          <?xml version="1.0"?>
+          <grammar mode="dtmf" version="1.0"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.w3.org/2001/06/grammar
+                                       http://www.w3.org/TR/speech-grammar/grammar.xsd"
+                   xmlns="http://www.w3.org/2001/06/grammar">
+
+            <meta name="maxTime" content="4000"/>
+            <meta name="minSpeechDuration" content="4000"/>
+            <meta name="minVolume" content="10"/>
+            <meta name="finalSilence" content="2000"/>
+            <meta name="terminate" content="true"/>
   
-        <ruleref uri="urn:xmpp:rayo:cpa:dtmf:1"/>
-        <ruleref uri="urn:xmpp:rayo:cpa:modem:1"/>
+            <ruleref uri="urn:xmpp:rayo:cpa:dtmf:1"/>
+            <ruleref uri="urn:xmpp:rayo:cpa:modem:1"/>
+        </grammar>
+      ]]>
     </grammar>
   </input>
 </iq>
@@ -52,7 +56,7 @@ Events
   <signal type="offhook" duration="2000"/>
 </presence>
 ```
-We use the match element to report CPA occurrences. Match in this case is not wrapped by complete as we will keep getting occurrences until we stop the CPA input component.
+We use the signal element to report CPA occurrences. Signal in this case is not wrapped by complete as we will keep getting occurrences until we stop the CPA input component.
 
 Termination
 -----------
