@@ -1,6 +1,6 @@
 ## Download Prism
 
-Prism may run on OSX, Linux (RHEL/CentOS/Debian/Ubuntu) and Windows. Prism is available for download for up to 25 simultaneous calls from Voxeo's website at [[http://www.voxeo.com/prism/]]. Rayo does require Prism 11 or better.
+Prism may run on OSX, Linux (RHEL/CentOS/Debian/Ubuntu) and Windows. Prism is available for download for up to 25 simultaneous calls from Voxeo's website at [[http://voxeolabs.com/prism/]]. Rayo does require Prism 11 or better.
 
 ## Deploying Rayo Server
 
