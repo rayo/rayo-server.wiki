@@ -15,7 +15,7 @@ All the events will be generated from the Conference's JID and are addressed to 
         Jose de Castro has entered the conference
       </announcement>
       <music voice="herbert">
-        The moderator how not yet joined.. Listen to this awesome music while you wait.
+        The moderator has not yet joined.. Listen to this awesome music while you wait.
         <audio src='http://www.yanni.com/music/awesome.mp3' />
       </music>
     </conference>
